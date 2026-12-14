@@ -1197,12 +1197,6 @@ return {
 		name="Катализирующие стихии",
 		tagString="Чары, Атака, Активатор, Область, Молния, Холод, Огонь"
 	},
-	["Metadata/Items/Gems/SkillGemCatharsisSupport"]={
-		gemFamily="Катарсис",
-		gemType="Поддержка",
-		name="Катарсис",
-		tagString="Условие"
-	},
 	["Metadata/Items/Gems/SkillGemCathasBrillianceSupport"]={
 		gemFamily="Пылающий легион",
 		gemType="Поддержка",

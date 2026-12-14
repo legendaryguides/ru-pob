@@ -882,12 +882,11 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		local function prepSearch(search)
 			-- utf8.lower also lowers Cyrillic: the tree is searched in Russian and in English
 			search = utf8.lower(search)
-			--gsub("([%[%]%%])", "%%%1")
 			local searchWords = {}
-			for matchstring, v in search:gmatch('"([^"]*)"') do
-				searchWords[#searchWords+1] = matchstring
-				search = search:gsub('"'..matchstring:gsub("([%(%)])", "%%%1")..'"', "")
-			end
+			search = search:gsub('"([^"]*)"', function(phrase)
+				searchWords[#searchWords+1] = phrase
+				return " "
+			end)
 			for matchstring, v in search:gmatch("(%S*)") do
 				if matchstring:match("%S") ~= nil then
 					searchWords[#searchWords+1] = matchstring
@@ -1588,8 +1587,10 @@ function PassiveTreeViewClass:DoesNodeMatchSearchParams(build, node)
 	else
 		-- Russian text first
 		local russian = { }
-		for _, group in ipairs(L.nodeLineGroups(node.sd)) do
-			if group.translated then
+		for _, group in ipairs(L.nodeLineGroups(node.sd, node.mods)) do
+			if group.variantName then
+				t_insert(russian, L.nodeOptionName(group.lines[1]))
+			elseif group.translated then
 				t_insert(russian, table.concat(group.lines, "\n"))
 			end
 		end
@@ -1795,8 +1796,19 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 
 	-- ruLines: Russian text of a modifier spanning several lines of node.sd (i is its first line);
 	-- a single line is translated here, after its numbers are scaled
+	local showedVariantHeader = false
 	local function addModInfoToTooltip(node, i, line, localIncEffect, ruLines)
-		if node.mods[i] then
+		if node.mods[i] and node.mods[i].isVariantName then
+			tooltip:AddSeparator(14)
+			if not showedVariantHeader then
+				tooltip:AddLine(14, "^7" .. T("Available node options are:"))
+				tooltip:AddLine(6, "")
+				showedVariantHeader = true
+			end
+			if line ~= node.dn then
+				tooltip:AddLine(fontSizeBig, "^xF8E6CA" .. L.nodeOptionName(line), "FONTIN")
+			end
+		elseif node.mods[i] then
 			if launch.devModeAlt and node.mods[i].list then
 				-- Modifier debugging info
 				local modStr
@@ -1982,7 +1994,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 			localIncEffect = processTimeLostModsAndGetLocalEffect(mNode, build)
 		end
 		-- A modifier can span several lines of sd; its Russian text is shown once
-		for _, group in ipairs(L.nodeLineGroups(mNode.sd)) do
+		for _, group in ipairs(L.nodeLineGroups(mNode.sd, mNode.mods)) do
 			if group.count > 1 then
 				addModInfoToTooltip(mNode, group.first, mNode.sd[group.first], localIncEffect, group.lines)
 			else

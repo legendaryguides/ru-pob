@@ -26,12 +26,34 @@ describe("TestTreeRu", function()
 		assert.is_true(hasCyrillic(L.nodeLine("15% increased chance to Shock")))
 		local total, translated = 0, 0
 		for _, node in pairs(build.spec.tree.nodes) do
-			for _, group in ipairs(L.nodeLineGroups(node.sd or { })) do
-				total = total + group.count
-				translated = translated + (group.translated and group.count or 0)
+			-- node.mods marks the names of multiple choice options, they are not stat lines
+			for _, group in ipairs(L.nodeLineGroups(node.sd or { }, node.mods)) do
+				if not group.variantName then
+					total = total + group.count
+					translated = translated + (group.translated and group.count or 0)
+				end
 			end
 		end
 		assert.is_true(translated / total >= 0.99, translated .. " of " .. total)
+	end)
+
+	it("names multiple choice options and keeps them out of the stat lines", function()
+		for _, node in pairs(build.spec.tree.nodes) do
+			if node.isMultipleChoiceVariant and node.dn == "Lucid Dreaming" then
+				local names = { }
+				for _, group in ipairs(L.nodeLineGroups(node.sd, node.mods)) do
+					if group.variantName then
+						table.insert(names, L.nodeOptionName(group.lines[1]))
+					end
+				end
+				assert.are.equal(3, #names)
+				for _, name in ipairs(names) do
+					assert.is_true(hasCyrillic(name), name)
+				end
+				return
+			end
+		end
+		error("Lucid Dreaming node not found")
 	end)
 
 	it("translates Allocates lines", function()

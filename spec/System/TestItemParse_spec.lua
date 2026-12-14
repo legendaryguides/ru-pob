@@ -1429,9 +1429,49 @@ Quality: 20]]))
 		]])
 
 		assert.are.same({ "Soul Core of Ticaba" }, item.runes)
+		assert.are.equals(-100, item.runeModLines[1].modList[1].value.mod.value)
 		item:BuildAndParseRaw()
 		assert.are.same({ "Soul Core of Ticaba", "None", "None", "None", "None", "None" }, item.runes)
 		assert.are.equals("Hits against you have 100% reduced Critical Damage Bonus", item.runeModLines[1].line)
+		assert.are.equals(-100, item.runeModLines[1].modList[1].value.mod.value)
+
+		build.itemsTab:AddItem(item)
+		build.configTab.input.enemyCritChance = 100
+		build.configTab.input.enemyCritDamage = 50
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equals(1, build.calcsTab.mainOutput.EnemyCritEffect)
+	end)
+
+	it("does not duplicate a Soul Core effect when the additional type is already the item's type", function()
+		local item = new("Item"):Item([[
+			Test Shield
+			Hardwood Targe
+			Sockets: S
+			Rune: Soul Core of Ticaba
+			This item gains bonuses from Socketed Soul Cores as though it was also a Shield
+		]])
+
+		assert.are.equals("Hits against you have 50% reduced Critical Damage Bonus", item.runeModLines[1].line)
+		item:BuildAndParseRaw()
+		assert.are.equals("Hits against you have 50% reduced Critical Damage Bonus", item.runeModLines[1].line)
+	end)
+
+	it("updates Atziri's Soul Core bonuses when the variant changes", function()
+		local item = new("Item"):Item(data.uniques.body[1])
+		item.runes = { "Soul Core of Ticaba" }
+		item.variantGroupSelections[1] = 4 -- Shield
+		item:BuildModList()
+		item:UpdateRunes()
+		item:BuildAndParseRaw()
+		assert.are.equals("Hits against you have 100% reduced Critical Damage Bonus", item.runeModLines[1].line)
+
+		item.variantGroupSelections[1] = 1 -- Helmet
+		item:BuildModList()
+		item:UpdateRunes()
+		item:BuildAndParseRaw()
+		assert.are.equals("Hits against you have 50% reduced Critical Damage Bonus", item.runeModLines[1].line)
 	end)
 
 	it("infers pasted Soul Core lines with socketed Soul Core effect", function()
@@ -2130,6 +2170,153 @@ describe("TestAdvancedItemParse #item", function()
 				end
 			end
 			assert.is_true(found)
+		end)
+	end)
+
+	describe("granted skill sections", function()
+		local function hasLine(lines, text)
+			for _, modLine in ipairs(lines) do
+				if modLine.line:find(text, 1, true) then
+					return true
+				end
+			end
+			return false
+		end
+		local function hasLineAnywhere(item, text)
+			return hasLine(item.runeModLines, text) or hasLine(item.implicitModLines, text) or hasLine(item.explicitModLines, text)
+		end
+
+		it("keeps unsupported explicits after a granted skill section", function()
+			local plain = [[
+				Item Class: Sceptres
+				Rarity: Unique
+				Sylvan's Effigy
+				Stoic Sceptre
+				--------
+				Quality: +20% (augmented)
+				Spirit: 172 (augmented)
+				--------
+				Requires: Level 62, 12 Int
+				--------
+				Sockets: S S
+				--------
+				Item Level: 84
+				--------
+				Allies in your Presence deal 80% increased Damage (rune)
+				--------
+				Grants Skill: Level 19 Discipline
+				Grants Skill: Level 19 Azmerian Wolf
+				--------
+				72% increased Spirit
+				Allies in your Presence Regenerate 95.7 Life per second
+				+9 to all Attributes
+				Companions deal 83% increased damage to your Marked targets
+				You can have any number of Companions of different types
+				--------
+				Darkness howls through ancient bones, a wistful cry
+				on hollow winds. The moon listens. The pack gathers.
+				--------
+				Corrupted
+			]]
+			local advanced = [[
+				Item Class: Sceptres
+				Rarity: Unique
+				Sylvan's Effigy
+				Stoic Sceptre
+				--------
+				Quality: +20% (augmented)
+				Spirit: 172 (augmented)
+				--------
+				Requires: Level 62, 12 Int
+				--------
+				Sockets: S S
+				--------
+				Item Level: 84
+				--------
+				Allies in your Presence deal 80% increased Damage (rune)
+				--------
+				Grants Skill: Level 19 Discipline
+				Grants Skill: Level 19 Azmerian Wolf
+				--------
+				{ Unique Modifier }
+				72(50-75)% increased Spirit
+				{ Unique Modifier — Life }
+				Allies in your Presence Regenerate 95.7(50-100) Life per second
+				{ Unique Modifier — Attribute }
+				+9(6-12) to all Attributes
+				{ Unique Modifier }
+				Companions deal 83(50-100)% increased damage to your Marked targets
+				{ Unique Modifier }
+				You can have any number of Companions of different types — Unscalable Value
+				--------
+				Darkness howls through ancient bones, a wistful cry
+				on hollow winds. The moon listens. The pack gathers.
+				--------
+				Corrupted
+			]]
+			for _, raw in ipairs({ plain, advanced }) do
+				local item = new("Item"):Item(raw)
+				assert.is_true(hasLine(item.explicitModLines, "You can have any number of Companions of different types"))
+				assert.is_false(hasLineAnywhere(item, "Darkness howls"))
+				assert.is_false(hasLineAnywhere(item, "The moon listens"))
+				assert.are.equals("Grants Skill: Level 19 Discipline", item.implicitModLines[1].line)
+			end
+		end)
+
+		it("leaves a sceptre with only supported mods unchanged", function()
+			local item = new("Item"):Item([[
+				Item Class: Sceptres
+				Rarity: Rare
+				Doom Song
+				Stoic Sceptre
+				--------
+				Spirit: 100
+				--------
+				Requires: Level 62, 12 Int
+				--------
+				Item Level: 80
+				--------
+				Grants Skill: Level 19 Discipline
+				--------
+				+30 to Intelligence
+				20% increased Spirit
+				--------
+				Corrupted
+			]])
+			assert.are.equals(1, #item.implicitModLines)
+			assert.are.equals("Grants Skill: Level 19 Discipline", item.implicitModLines[1].line)
+			assert.are.equals(2, #item.explicitModLines)
+			assert.are.equals("+30 to Intelligence", item.explicitModLines[1].line)
+			assert.are.equals("20% increased Spirit", item.explicitModLines[2].line)
+		end)
+
+		it("keeps a granted skill inside the explicit block explicit", function()
+			local item = new("Item"):Item([[
+				Item Class: Sceptres
+				Rarity: Rare
+				Doom Song
+				Stoic Sceptre
+				--------
+				Spirit: 100
+				--------
+				Requires: Level 62, 12 Int
+				--------
+				Item Level: 80
+				--------
+				Grants Skill: Level 19 Discipline
+				--------
+				Grants Skill: Level 10 Fireball
+				+30 to Intelligence
+				You can have any number of Companions of different types
+				--------
+				A line of flavour text
+			]])
+			assert.are.equals(1, #item.implicitModLines)
+			assert.are.equals("Grants Skill: Level 19 Discipline", item.implicitModLines[1].line)
+			assert.is_true(hasLine(item.explicitModLines, "Grants Skill: Level 10 Fireball"))
+			assert.is_true(hasLine(item.explicitModLines, "+30 to Intelligence"))
+			assert.is_true(hasLine(item.explicitModLines, "You can have any number of Companions of different types"))
+			assert.is_false(hasLineAnywhere(item, "A line of flavour text"))
 		end)
 	end)
 end)

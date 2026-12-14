@@ -4073,7 +4073,7 @@ return {
 		name="Совершенный удар",
 		statSetLabels={
 			[1]="Обычные удары",
-			[2]="Идеальный удар"
+			[2]="Совершенный удар"
 		}
 	},
 	PerforatePlayer={
@@ -6235,13 +6235,6 @@ return {
 		name="Катализирующие стихии",
 		statSetLabels={
 			[1]="Катализирующие стихии"
-		}
-	},
-	SupportCatharsisPlayer={
-		description="Отключено, ничего не делает.",
-		name="Катарсис",
-		statSetLabels={
-			[1]="Катарсис"
 		}
 	},
 	SupportCathasBrilliance={

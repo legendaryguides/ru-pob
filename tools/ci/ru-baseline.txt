@@ -27,7 +27,6 @@ Legacy of Amethyst
 Legacy of Basalt
 Legacy of Bismuth
 Legacy of Diamond
-Mind Over Matter
 Passives in radius are Conquered by the Abyssals
 UniqueCriticalsCannotConsumeImpale1
 UniqueEnemiesInPresenceMonsterPower1
@@ -56,10 +55,14 @@ UniqueValourAlwaysMaximum1
 +(51-100)% Surpassing chance to Pierce a target
 +20% to Maximum Quality
 Chill Nearby Enemies when you Block
+Enemies take (4-5)% increased Cold Damage for each time you have Consumed Freeze from them in the past 8 seconds
 Increases and Reductions to
 Invocated Spells deal (17-25)% more Damage
 Invocated Spells deal (45-55)% more Damage
+Maximum base Critical Hit Chance for Spells is 15%
 Notable Passive Skills in Radius also grant +(6-9)% Surpassing chance to Pierce a target
+Regenerate Mana equal to 0.333333% of maximum Life per second
+Repeatable Attacks have (10-15)% chance to Repeat an additional time
 
 == Gem names
 Blazing Glare
@@ -84,6 +87,8 @@ Blade Capacitor
 Blade Transistor
 Clawed Hammer
 Congelation
+Crusade of Faith
+Crusade of Justice
 Danger Close
 Deadly Current
 Defensive Styles
@@ -129,9 +134,11 @@ Base Maximum Nightguard is 100
 Central Projectile of Owl Feather-Empowered Skills leaves a trail of Soaring Ground
 Conduit of the Stormy Seas also Triggers Brinerot Arc when you use a Strike within the its radius
 Conduit of the Stormy Seas creates two Conduits
+Deflect Hits you take if you haven't Deflected Recently
 Dodging can expend up to 3 Owl Feathers, granting Primal Bounty 100% more
 Empowerment effect per additional Feather expended
 Gain a stack of Jade every second
+Grants Item: Maligaro's Perfection
 Grants Skill: Honourbound Blade
 Grants Skill: Queen's Procession
 If you would lose Energy Shield or Life from taking Damage, Reserve that much Nightguard instead if able
@@ -139,8 +146,10 @@ Martial Weapons have 20% reduced Attribute Requirements
 Martial Weapons have 30% reduced Attribute Requirements
 Nightguard Reservation lasts for 5 seconds
 Non-Necrotic Poison you inflict has 50% chance to be re-inflicted as Necrotic Poison after expiring, with an unscalable duration of 16 seconds
+Prevent 0.5% of Life Loss from Hits per Rage, up to a maximum of 50%, then lose
 Raise Shield inflicts Parried on Hit
 Repeatable Attacks have 20% chance to Repeat an additional time
 Skills used by Overgrown Totems have:
 Slams have 25% chance to cause an additional Aftershock
 Your Melee Totems can be Overgrown
+that much Life over 4 seconds

@@ -129,19 +129,18 @@ function calcs.doActorLifeManaSpirit(actor, skipBreakdown)
 end
 
 
--- Calculate Darkness and Darkness Reservation
+-- Calculate Nightguard and Nightguard Reservation
 ---@param actor table
-function calcs.doActorDarkness(actor)
+function calcs.doActorNightguard(actor)
 	local modDB = actor.modDB
 	local output = actor.output
-	local condList = modDB.conditions
-	local inc = modDB:Sum("INC", nil, "Darkness")
-	local base = modDB:Sum("BASE", nil, "Darkness")
-	output.Darkness = base * (1+inc/100)
+	local inc = modDB:Sum("INC", nil, "Nightguard")
+	local base = modDB:Sum("BASE", nil, "Nightguard")
+	output.Nightguard = base * (1+inc/100)
 
-	local reserved = modDB:Sum("BASE", nil, "ReservedDarkness")
-	output.ReservedDarkness = m_min(reserved, output.Darkness)
-	output.UnreservedDarkness = output.Darkness - output.ReservedDarkness
+	local reserved = modDB:Sum("BASE", nil, "ReservedNightguard")
+	output.ReservedNightguard = m_min(reserved, output.Nightguard)
+	output.UnreservedNightguard = output.Nightguard - output.ReservedNightguard
 end
 
 -- Return the gem count of the specified skill and it's enabled status
@@ -1650,8 +1649,8 @@ function calcs.defence(env, actor)
 	-- Calculate life and mana reservations
 	calcs.doActorLifeManaSpiritReservation(actor)
 
-	-- Calculate darkness and darkness reservation
-	calcs.doActorDarkness(actor)
+	-- Calculate nightguard and nightguard reservation
+	calcs.doActorNightguard(actor)
 
 	-- Stormweaver's Force of Will adds effect per max mana. Needs to happen before mana regen is calculated
 	if modDB.conditions["AffectedByArcaneSurge"] or modDB:Flag(nil, "Condition:ArcaneSurge") then
@@ -3010,9 +3009,18 @@ function calcs.buildDefenceEstimations(env, actor)
 	output["sharedGuardAbsorbRate"] = m_min(modDB:Sum("BASE", nil, "GuardAbsorbRate"), 100)
 	if output["sharedGuardAbsorbRate"] > 0 then
 		output.OnlySharedGuard = true
-		output["sharedGuardAbsorb"] = calcLib.val(modDB, "GuardAbsorbLimit")
+		local guardLimit = modDB:Max(nil, "GuardAbsorbLimit") or 0
+		local guardCapFromEnergyShield = modDB:Flag(nil, "GuardMaximumBasedOnEnergyShield")
+		local guardCap = 2 * (guardCapFromEnergyShield and output.EnergyShield or output.Life)
+		output["sharedGuardAbsorb"] = m_min(guardLimit, guardCap)
 		local lifeProtected = output["sharedGuardAbsorb"] / (output["sharedGuardAbsorbRate"] / 100) * (1 - output["sharedGuardAbsorbRate"] / 100)
-		if breakdown then
+		if breakdown and output["sharedGuardAbsorbRate"] >= 100 then
+			breakdown["sharedGuardAbsorb"] = {
+				s_format("%d ^8(guard)", guardLimit),
+				s_format("%d ^8(maximum guard: 200%% of maximum %s)", guardCap, guardCapFromEnergyShield and "energy shield" or "life"),
+				s_format("= %d", output["sharedGuardAbsorb"]),
+			}
+		elseif breakdown then
 			breakdown["sharedGuardAbsorb"] = {
 				s_format("Total life protected:"),
 				s_format("%d ^8(guard limit)", output["sharedGuardAbsorb"]),
@@ -3191,7 +3199,7 @@ function calcs.buildDefenceEstimations(env, actor)
 				t_insert(breakdown[damageType.."TotalPool"], s_format("Mana through MoM: %d", output[damageType.."ManaEffectiveLife"] - output.LifeRecoverable))
 			end
 			if modDB:Flag(nil, "EternalLife") then
-				t_insert(breakdown[damageType.."TotalPool"], s_format("Energy Shield: %d%s", output.EnergyShieldRecoveryCap / chaosESMultiplier, damageType == "Chaos" and "^8 (ES takes double damage from chaos)" and not modDB:Flag(nil, "ChaosNotDoubleESDamage") or ""))
+				t_insert(breakdown[damageType.."TotalPool"], s_format("Energy Shield: %d%s", output.EnergyShieldRecoveryCap / chaosESMultiplier, (damageType == "Chaos" and not modDB:Flag(nil, "ChaosNotDoubleESDamage")) and "^8 (ES takes double damage from chaos)" or ""))
 				t_insert(breakdown[damageType.."TotalPool"], s_format("Life change prevented by Eternal Life: %d", poolBeforeWard - output[damageType.."ManaEffectiveLife"] - output.EnergyShieldRecoveryCap / chaosESMultiplier))
 			elseif esBypass < 1 then
 				t_insert(breakdown[damageType.."TotalPool"], s_format("Non-bypassed Energy Shield: %d", poolBeforeWard - output[damageType.."ManaEffectiveLife"]))
@@ -4321,7 +4329,7 @@ function calcs.buildDefenceEstimations(env, actor)
 			end
 			if resourcesLost.energyShield then
 				resourcesLostSum = resourcesLostSum + resourcesLost.energyShield
-				t_insert(breakdownTable, s_format("\t%d "..colorCodes.ES.."Energy Shield%s", resourcesLost.energyShield, damageType == "Chaos" and "^8 (ES takes double damage from chaos)" and not modDB:Flag(nil, "ChaosNotDoubleESDamage") or ""))
+				t_insert(breakdownTable, s_format("\t%d "..colorCodes.ES.."Energy Shield%s", resourcesLost.energyShield, (damageType == "Chaos" and not modDB:Flag(nil, "ChaosNotDoubleESDamage")) and "^8 (ES takes double damage from chaos)" or ""))
 			end
 			if resourcesLost.eternalLifePrevented then
 				t_insert(breakdownTable, s_format("\t%d "..colorCodes.POSITIVE.."Life change prevented by Eternal Life", resourcesLost.eternalLifePrevented))

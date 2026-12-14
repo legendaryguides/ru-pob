@@ -2909,6 +2909,10 @@ return {
 		inflection="NS",
 		name="Двузубое копьё"
 	},
+	["Prospero's Coin"]={
+		inflection="FS",
+		name="Монета Просперо"
+	},
 	["Protector Bow"]={
 		inflection="MS",
 		name="Лук защитника"

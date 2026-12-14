@@ -365,19 +365,27 @@ function L.tradeStat(label)
 	return result
 end
 
-local function lineGroups(lineTranslator, missingPrefix, lines, context)
+-- mods: node.mods of a passive node; lines with names of multiple choice options (isVariantName)
+-- are not stat lines: each is a group of its own with variantName set, not reported missing
+local function lineGroups(lineTranslator, missingPrefix, lines, context, mods)
 	local groups = { }
 	local i = 1
 	while i <= #lines do
 		local ctx = type(context) == "function" and context(i) or context
-		local russian, count = lineTranslator.translate(lines, i, ctx)
-		if russian then
-			t_insert(groups, { first = i, count = count, lines = russian, translated = true })
-			i = i + count
-		else
-			noteMissing(missingPrefix .. lines[i])
-			t_insert(groups, { first = i, count = 1, lines = { lines[i] }, translated = false })
+		local russian, count
+		if mods and mods[i] and mods[i].isVariantName then
+			t_insert(groups, { first = i, count = 1, lines = { lines[i] }, translated = true, variantName = true })
 			i = i + 1
+		else
+			russian, count = lineTranslator.translate(lines, i, ctx)
+			if russian then
+				t_insert(groups, { first = i, count = count, lines = russian, translated = true })
+				i = i + count
+			else
+				noteMissing(missingPrefix .. lines[i])
+				t_insert(groups, { first = i, count = 1, lines = { lines[i] }, translated = false })
+				i = i + 1
+			end
 		end
 	end
 	return groups
@@ -426,6 +434,18 @@ function L.nodeNameByEnglish(name)
 	return names and names[name]
 end
 
+-- Russian name of a multiple choice option of a node by its English name (node.sd holds
+-- the option names, see L.nodeLineGroups). Options carry the id of their node, so the name
+-- is looked up by the English text
+function L.nodeOptionName(name)
+	local russian = L.nodeNameByEnglish(name)
+	if russian then
+		return russian
+	end
+	noteMissing("node:" .. name)
+	return name
+end
+
 function L.nodeFlavourText(node)
 	local entry = ruTree().nodes and ruTree().nodes[node.id]
 	return entry and entry.flavourText or node.flavourText
@@ -442,8 +462,9 @@ function L.nodeLine(line)
 end
 
 -- Like L.modLineGroups for the stat lines of a node (node.sd)
-function L.nodeLineGroups(lines)
-	return lineGroups(treeTranslator(), "tree:", lines)
+-- mods (node.mods) marks the names of multiple choice options among the lines
+function L.nodeLineGroups(lines, mods)
+	return lineGroups(treeTranslator(), "tree:", lines, nil, mods)
 end
 
 function L.className(name)
@@ -649,6 +670,18 @@ uiLineUncached = function(text)
 		return direct
 	end
 	local indent, body = text:match("^(%s*)(.-)$")
+	-- An item mod line in one colour ("^x8888FF+12 to all Attributes"), shown by a tooltip that
+	-- does not translate mod lines itself
+	local colour, modText = body:match("^(%^x%x%x%x%x%x%x)([^%^]*%a[^%^]*)$")
+	if not colour then
+		colour, modText = body:match("^(%^%d)([^%^]*%a[^%^]*)$")
+	end
+	if modText then
+		local russian = translator().translateLine(modText)
+		if russian then
+			return indent .. colour .. russian
+		end
+	end
 	-- Colour codes contain digits: keep them out of the number replacement
 	local codes = { }
 	-- Markers without digits ("\1A\2"), so the number replacement below leaves them alone

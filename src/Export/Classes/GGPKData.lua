@@ -428,6 +428,7 @@ function GGPKClass:GetNeededFiles()
 		"Data/Balance/BuildPlannerInventories.dat",
 		"Data/Balance/Inventories.dat",
 		"Data/Balance/Expedition2VerisiumCrafts.dat",
+		"Data/Balance/CharacterSkillDisplayMods.dat",
 	}
 	local csdFiles = {
 		"^Data/StatDescriptions/specific_skill_stat_descriptions/\\w+.csd$",
@@ -487,6 +488,8 @@ function GGPKClass:GetNeededFiles()
 		"Metadata/Items/Armours/Boots/AbstractBoots.it",
 		"Metadata/Items/Armours/BodyArmours/AbstractBodyArmour.it",
 		"Metadata/Items/Amulets/AbstractAmulet.it",
+		"metadata/items/assassincoins/coin.it",
+		"metadata/items/weapons/twohandweapons/twohandtraps/abstracttraptool.it",
 	}
 
 	return datFiles, csdFiles, otFiles, itFiles

@@ -72,7 +72,7 @@ function SharedItemListClass:OnSelCopy(index, item)
 end
 
 function SharedItemListClass:OnSelDelete(index, item)
-	main:OpenConfirmPopup("Delete Item", "Are you sure you want to remove '"..item.name.."' from the shared item list?", "Delete", function()
+	main:OpenConfirmPopup("Delete Item", Tf("Are you sure you want to remove '{0}' from the shared item list?", L.itemName(item)), "Delete", function()
 		t_remove(self.list, index)
 		self.selIndex = nil
 		self.selValue = nil

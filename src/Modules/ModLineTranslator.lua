@@ -212,17 +212,28 @@ local function normaliseNumbers(text)
 	end))
 end
 
-local function sameLines(a, b)
-	return normaliseNumbers(t_concat(a, "\n")) == normaliseNumbers(t_concat(b, "\n"))
+local function sameLines(a, b, caseless)
+	a, b = normaliseNumbers(t_concat(a, "\n")), normaliseNumbers(t_concat(b, "\n"))
+	if caseless then
+		return a:lower() == b:lower()
+	end
+	return a == b
 end
 
--- Russian lines for the English text (lines joined with "\n") if it matches template
-local function tryTemplate(template, text, englishLines)
-	local captures = { text:match(template.pattern) }
+-- Russian lines for the English text (lines joined with "\n") if it matches template.
+-- caseless: letter case is ignored (PoB data writes some game lines in another case:
+-- "increased Maximum Mana" for "increased maximum Mana")
+local function tryTemplate(template, text, englishLines, caseless)
+	local pattern = template.pattern
+	if caseless then
+		-- The pattern has no letter classes: lowering it changes only the literal text
+		pattern, text = pattern:lower(), text:lower()
+	end
+	local captures = { text:match(pattern) }
 	if not captures[1] and #template.slots > 0 then
 		return nil
 	end
-	if #template.slots == 0 and not text:match(template.pattern) then
+	if #template.slots == 0 and not text:match(pattern) then
 		return nil
 	end
 	-- Displayed values by value index
@@ -263,9 +274,9 @@ local function tryTemplate(template, text, englishLines)
 	-- Rendering the source text again must give the original line (catches number formats);
 	-- the other language is the result
 	if template.reverse then
-		return sameLines(russian, englishLines) and english or nil
+		return sameLines(russian, englishLines, caseless) and english or nil
 	end
-	return sameLines(english, englishLines) and russian or nil
+	return sameLines(english, englishLines, caseless) and russian or nil
 end
 
 -- Numbers and ranges replaced by "#", so a rolled line finds the mod it came from
@@ -465,6 +476,7 @@ local function newTranslator(scopeName, reverse)
 	local translator = { }
 	local files
 	local cache = { }
+	local caselessCache = { }   -- the same for the letter-case-insensitive last resort
 
 	local function getFiles()
 		if not files then
@@ -479,7 +491,7 @@ local function newTranslator(scopeName, reverse)
 	-- Matches the English text against the templates of the scope chain: the scope's own
 	-- file first, then its parents. Regular variants first, gem_quality ones only when
 	-- nothing else matches.
-	local function findCandidates(text, englishLines, count)
+	local function findCandidates(text, englishLines, count, caseless)
 		local candidates = { }
 		for _, file in ipairs(getFiles()) do
 			local byWord = file.byWord[wordKey(englishLines[1]) or ""] or { }
@@ -488,7 +500,7 @@ local function newTranslator(scopeName, reverse)
 				if not candidates[1] then
 					for _, template in ipairs(byWord) do
 						if template.lines == count and (template.quality == true) == wantQuality then
-							local russian = tryTemplate(template, text, englishLines)
+							local russian = tryTemplate(template, text, englishLines, caseless)
 							if russian then
 								t_insert(candidates, { russian = russian, order = template.order, isLocal = template.isLocal })
 							end
@@ -564,7 +576,27 @@ local function newTranslator(scopeName, reverse)
 		if reverse then
 			return nil
 		end
-		return translator.translateRadiusLine(lines[start])
+		local radius, radiusCount = translator.translateRadiusLine(lines[start])
+		if radius then
+			return radius, radiusCount
+		end
+		-- Last resort: the same lines with letter case ignored
+		for count = math.min(MAX_LINES, #lines - start + 1), 1, -1 do
+			local englishLines = { }
+			for i = start, start + count - 1 do
+				t_insert(englishLines, (lines[i]:gsub("^%s+", ""):gsub("%s+$", "")))
+			end
+			local text = t_concat(englishLines, "\n")
+			local candidates = caselessCache[text]
+			if candidates == nil then
+				candidates = findCandidates(text, englishLines, count, true)
+				caselessCache[text] = candidates
+			end
+			if candidates[1] then
+				return choose(candidates, context, text).russian, count
+			end
+		end
+		return nil
 	end
 
 	-- PoB writes radius jewel mods as the lead-in + the stat text (Data.lua); the game has a
