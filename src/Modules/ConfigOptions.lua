@@ -100,7 +100,8 @@ local function addQuestModsRewardsConfigOptions(configSettings)
 			local listOptions = { { label = "^1Nothing^7", val = "None" } }
 			for _, option in ipairs(quest.Options) do
 				-- Russian mod text for display; val stays English (parsed by applyModsFromString)
-				table.insert(listOptions, { label = L.modLine(option), val = option })
+				-- An option can hold several mod lines ("...\n\t+1 Charm Slot")
+				table.insert(listOptions, { label = (modLinesRu(option):gsub("\n", "\n\t")), val = option })
 			end
 			table.insert(configSettings, {
 				var = key,

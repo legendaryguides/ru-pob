@@ -670,6 +670,18 @@ uiLineUncached = function(text)
 		return direct
 	end
 	local indent, body = text:match("^(%s*)(.-)$")
+	-- An item mod line in one colour ("^x8888FF+12 to all Attributes"), shown by a tooltip that
+	-- does not translate mod lines itself
+	local colour, modText = body:match("^(%^x%x%x%x%x%x%x)([^%^]*%a[^%^]*)$")
+	if not colour then
+		colour, modText = body:match("^(%^%d)([^%^]*%a[^%^]*)$")
+	end
+	if modText then
+		local russian = translator().translateLine(modText)
+		if russian then
+			return indent .. colour .. russian
+		end
+	end
 	-- Colour codes contain digits: keep them out of the number replacement
 	local codes = { }
 	-- Markers without digits ("\1A\2"), so the number replacement below leaves them alone

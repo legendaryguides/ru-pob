@@ -268,4 +268,13 @@ describe("TestLang", function()
 		assert.are.equal(12, (L.fitWidth("абвгдежзик", 16, 50, nil, 12)))
 		_G.DrawStringWidth = saved
 	end)
+
+	it("translates mod lines written by PoB in another letter case", function()
+		-- Quest rewards: "Maximum Mana", the game has "maximum Mana"
+		assert.are.equal("5% увеличение максимума маны", L.modLine("5% increased Maximum Mana"))
+	end)
+
+	it("translates a one-colour mod line shown by a tooltip", function()
+		assert.are.equal("^x8888FF+12 ко всем характеристикам", L.uiLine("^x8888FF+12 to all Attributes"))
+	end)
 end)

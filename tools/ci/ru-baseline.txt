@@ -27,7 +27,6 @@ Legacy of Amethyst
 Legacy of Basalt
 Legacy of Bismuth
 Legacy of Diamond
-Mind Over Matter
 Passives in radius are Conquered by the Abyssals
 UniqueCriticalsCannotConsumeImpale1
 UniqueEnemiesInPresenceMonsterPower1
