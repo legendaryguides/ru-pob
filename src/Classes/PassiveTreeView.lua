@@ -882,12 +882,11 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		local function prepSearch(search)
 			-- utf8.lower also lowers Cyrillic: the tree is searched in Russian and in English
 			search = utf8.lower(search)
-			--gsub("([%[%]%%])", "%%%1")
 			local searchWords = {}
-			for matchstring, v in search:gmatch('"([^"]*)"') do
-				searchWords[#searchWords+1] = matchstring
-				search = search:gsub('"'..matchstring:gsub("([%(%)])", "%%%1")..'"', "")
-			end
+			search = search:gsub('"([^"]*)"', function(phrase)
+				searchWords[#searchWords+1] = phrase
+				return " "
+			end)
 			for matchstring, v in search:gmatch("(%S*)") do
 				if matchstring:match("%S") ~= nil then
 					searchWords[#searchWords+1] = matchstring
@@ -1793,10 +1792,31 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		tooltip:AddSeparator(14)
 	end
 
+	-- Russian name of a multiple choice option (sd holds its English name)
+	local function variantOptionName(node, name)
+		for _, option in ipairs(node.options or { }) do
+			if option.dn == name then
+				return L.nodeName(option)
+			end
+		end
+		return L.nodeNameByEnglish(name) or name
+	end
+
 	-- ruLines: Russian text of a modifier spanning several lines of node.sd (i is its first line);
 	-- a single line is translated here, after its numbers are scaled
+	local showedVariantHeader = false
 	local function addModInfoToTooltip(node, i, line, localIncEffect, ruLines)
-		if node.mods[i] then
+		if node.mods[i] and node.mods[i].isVariantName then
+			tooltip:AddSeparator(14)
+			if not showedVariantHeader then
+				tooltip:AddLine(14, "^7" .. T("Available node options are:"))
+				tooltip:AddLine(6, "")
+				showedVariantHeader = true
+			end
+			if line ~= node.dn then
+				tooltip:AddLine(fontSizeBig, "^xF8E6CA" .. variantOptionName(node, line), "FONTIN")
+			end
+		elseif node.mods[i] then
 			if launch.devModeAlt and node.mods[i].list then
 				-- Modifier debugging info
 				local modStr
