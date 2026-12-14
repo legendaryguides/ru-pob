@@ -20,7 +20,7 @@ describe("Build display stats", function()
 		assert.is_true(breakdown.shown)
 		local row = breakdown.sectionList[1].rowList[1]
 		assert.are.equal(1, row.value)
-		assert.matches("Rawhide Belt", row.sourceName, nil, true)
+		assert.matches("Ремень из сыромятной кожи", row.sourceName, nil, true) -- shown in Russian
 		assert.is_function(row.sourceNameTooltip)
 	end)
 
@@ -61,7 +61,7 @@ describe("Build display stats", function()
 		control:SetBreakdownData({ { modName = "Spirit", modType = "BASE", modSource = "Item" } })
 		local row = control.sectionList[1].rowList[1]
 		assert.are.equal(100, row.value)
-		assert.matches("Rattling Sceptre", row.sourceName, nil, true)
+		assert.matches("Гремящий скипетр", row.sourceName, nil, true) -- shown in Russian
 		assert.is_function(row.sourceNameTooltip)
 	end)
 
@@ -79,7 +79,7 @@ describe("Build display stats", function()
 		local control = build.calcsTab.controls.breakdown
 		actor.modDB:NewMod("Life", "BASE", 20, "Item:1:Test")
 		control:SetBreakdownData({ { modName = "Life", modType = "BASE", modSource = "Item" } })
-		assert.are.equal("Item", control.sectionList[1].rowList[1].source)
+		assert.are.equal("Предмет", control.sectionList[1].rowList[1].source) -- shown in Russian
 
 		actor.modDB:NewMod("Life", "BASE", 12)
 		assert.has_error(function()

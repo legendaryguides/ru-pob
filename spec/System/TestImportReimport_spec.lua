@@ -249,14 +249,14 @@ Fireball 20/0  1
 		assert.are.equal(1, #build.skillsTab.socketGroupList)
 		assert.are.equal(1, #build.skillsTab.socketGroupList[1].gemList)
 		assert.are.equal("Fireball", build.skillsTab.socketGroupList[1].gemList[1].nameSpec)
-		assert.is_truthy(build.importTab.charImportStatus:find("2 unrecognised gems were skipped", 1, true))
+		assert.is_truthy(build.importTab.charImportStatus:find("пропущено нераспознанных камней: 2", 1, true))
 
 		assert.are.equal(initialPopupCount + 1, #main.popups)
 		local popupLines = { }
 		for _, control in ipairs(main.popups[1].controls) do
 			table.insert(popupLines, control.label)
 		end
-		assert.is_truthy(table.concat(popupLines, "\n"):find("Unknown Test Skill (and 2 socketed supports)\nUnknown Test Support", 1, true))
+		assert.is_truthy(table.concat(popupLines, "\n"):find("Unknown Test Skill (и поддержек в гнёздах: 2)\nUnknown Test Support", 1, true))
 		while #main.popups > initialPopupCount do
 			main:ClosePopup()
 		end

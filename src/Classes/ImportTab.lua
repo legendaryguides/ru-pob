@@ -1333,11 +1333,11 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 		else
 			-- Supports socketed into an unrecognised skill are skipped along with it
 			local supportCount = skillData.socketedItems and #skillData.socketedItems or 0
-			t_insert(unrecognisedGems, sanitiseText(skillData.typeLine) .. (supportCount > 0 and s_format(" (and %d socketed support%s)", supportCount, supportCount == 1 and "" or "s") or ""))
+			t_insert(unrecognisedGems, sanitiseText(skillData.typeLine) .. (supportCount > 0 and " " .. Tf("(and {0} socketed supports)", supportCount) or ""))
 		end
 	end
 	if unrecognisedGems[1] then
-		self.charImportStatus = colorCodes.WARNING..s_format("Items and skills imported, but %d unrecognised gem%s skipped.", #unrecognisedGems, #unrecognisedGems == 1 and " was" or "s were")
+		self.charImportStatus = colorCodes.WARNING..Tf("Items and skills imported, but {0} unrecognised gems were skipped.", #unrecognisedGems)
 		main:OpenMessagePopup("Unrecognised Gems", "These gems are not recognised by this version of Path of Building and were not imported:\n"..t_concat(unrecognisedGems, "\n"))
 	end
 

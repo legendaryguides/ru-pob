@@ -121,8 +121,14 @@ function report.build()
 			local node = tree.nodes[id]
 			if node.dn and node.type ~= "ClassStart" and node.type ~= "OnlyImage" then
 				count(nodeNames, hasCyrillic(L.nodeName(node)), node.dn)
-				for _, group in ipairs(L.nodeLineGroups(node.sd or { })) do
-					count(nodeLines, group.translated, not group.translated and node.sd[group.first] or nil, group.count)
+				for _, group in ipairs(L.nodeLineGroups(node.sd or { }, node.mods)) do
+					if group.variantName then
+						-- Name of a multiple choice option
+						local name = node.sd[group.first]
+						count(nodeNames, hasCyrillic(L.nodeOptionName(name)), name)
+					else
+						count(nodeLines, group.translated, not group.translated and node.sd[group.first] or nil, group.count)
+					end
 				end
 			end
 		end

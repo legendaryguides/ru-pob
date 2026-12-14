@@ -1587,8 +1587,10 @@ function PassiveTreeViewClass:DoesNodeMatchSearchParams(build, node)
 	else
 		-- Russian text first
 		local russian = { }
-		for _, group in ipairs(L.nodeLineGroups(node.sd)) do
-			if group.translated then
+		for _, group in ipairs(L.nodeLineGroups(node.sd, node.mods)) do
+			if group.variantName then
+				t_insert(russian, L.nodeOptionName(group.lines[1]))
+			elseif group.translated then
 				t_insert(russian, table.concat(group.lines, "\n"))
 			end
 		end
@@ -1792,16 +1794,6 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		tooltip:AddSeparator(14)
 	end
 
-	-- Russian name of a multiple choice option (sd holds its English name)
-	local function variantOptionName(node, name)
-		for _, option in ipairs(node.options or { }) do
-			if option.dn == name then
-				return L.nodeName(option)
-			end
-		end
-		return L.nodeNameByEnglish(name) or name
-	end
-
 	-- ruLines: Russian text of a modifier spanning several lines of node.sd (i is its first line);
 	-- a single line is translated here, after its numbers are scaled
 	local showedVariantHeader = false
@@ -1814,7 +1806,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 				showedVariantHeader = true
 			end
 			if line ~= node.dn then
-				tooltip:AddLine(fontSizeBig, "^xF8E6CA" .. variantOptionName(node, line), "FONTIN")
+				tooltip:AddLine(fontSizeBig, "^xF8E6CA" .. L.nodeOptionName(line), "FONTIN")
 			end
 		elseif node.mods[i] then
 			if launch.devModeAlt and node.mods[i].list then
@@ -2002,7 +1994,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 			localIncEffect = processTimeLostModsAndGetLocalEffect(mNode, build)
 		end
 		-- A modifier can span several lines of sd; its Russian text is shown once
-		for _, group in ipairs(L.nodeLineGroups(mNode.sd)) do
+		for _, group in ipairs(L.nodeLineGroups(mNode.sd, mNode.mods)) do
 			if group.count > 1 then
 				addModInfoToTooltip(mNode, group.first, mNode.sd[group.first], localIncEffect, group.lines)
 			else
