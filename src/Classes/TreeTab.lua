@@ -507,7 +507,7 @@ function TreeTabClass:Load(xml, dbFileName)
 		if type(node) == "table" then
 			if node.elem == "Spec" then
 				if node.attrib.treeVersion and not treeVersions[node.attrib.treeVersion] then
-					main:OpenMessagePopup("Unknown Passive Tree Version", "The build you are trying to load uses an unrecognised version of the passive skill tree.\nYou may need to update the program before loading this build.")
+					main:OpenMessagePopup("Unknown Passive Tree Version", T("The build you are trying to load uses an unrecognised version of the passive skill tree.").."\n"..T("You may need to update the program before loading this build."))
 					return true
 				end
 				local newSpec = new("PassiveSpec"):PassiveSpec(self.build, node.attrib.treeVersion or defaultTreeVersion)
@@ -609,7 +609,8 @@ function TreeTabClass:ConvertToVersion(version, remove, success, ignoreRuthlessC
 	end
 	self.modFlag = true
 	if success then
-		main:OpenMessagePopup("Tree Converted", "The tree has been converted to "..treeVersions[version].display..".\nNote that some or all of the passives may have been de-allocated due to changes in the tree.\n\nYou can switch back to the old tree using the tree selector at the bottom left.")
+		-- Russian text here: the popup size is measured on it
+		main:OpenMessagePopup("Tree Converted", Tf("The tree has been converted to {0}.", treeVersions[version].display).."\n"..T("Note that some or all of the passives may have been de-allocated due to changes in the tree.").."\n\n"..T("You can switch back to the old tree using the tree selector at the bottom left."))
 	end
 end
 
@@ -664,8 +665,8 @@ end
 
 function TreeTabClass:OpenVersionConvertPopup(version, ignoreRuthlessCheck)
 	local controls = { }
-	controls.warningLabel = new("LabelControl"):LabelControl(nil, { 0, 20, 0, 16 }, "^7Warning: some or all of the passives may be de-allocated due to changes in the tree.\n\n" ..
-		"Convert will replace your current tree.\nCopy + Convert will backup your current tree.\n")
+	controls.warningLabel = new("LabelControl"):LabelControl(nil, { 0, 20, 0, 16 }, "^7"..T("Warning: some or all of the passives may be de-allocated due to changes in the tree.").."\n\n" ..
+		T("Convert will replace your current tree.").."\n"..T("Copy + Convert will backup your current tree.").."\n")
 	controls.convert = new("ButtonControl"):ButtonControl(nil, { -125, 105, 100, 20 }, "Convert", function()
 		self:ConvertToVersion(version, true, false, ignoreRuthlessCheck)
 		main:ClosePopup()
@@ -683,8 +684,8 @@ end
 
 function TreeTabClass:OpenVersionConvertAllPopup(version)
 	local controls = { }
-	controls.warningLabel = new("LabelControl"):LabelControl(nil, { 0, 20, 0, 16 }, "^7Warning: some or all of the passives may be de-allocated due to changes in the tree.\n\n" ..
-		"Convert will replace all trees that are not Version "..treeVersions[version].display..".\nThis action cannot be undone.\n")
+	controls.warningLabel = new("LabelControl"):LabelControl(nil, { 0, 20, 0, 16 }, "^7"..T("Warning: some or all of the passives may be de-allocated due to changes in the tree.").."\n\n" ..
+		Tf("Convert will replace all trees that are not Version {0}.", treeVersions[version].display).."\n"..T("This action cannot be undone.").."\n")
 	controls.convert = new("ButtonControl"):ButtonControl(nil, { -58, 105, 100, 20 }, "Convert", function()
 		self:ConvertAllToVersion(version)
 		main:ClosePopup()
@@ -692,7 +693,7 @@ function TreeTabClass:OpenVersionConvertAllPopup(version)
 	controls.cancel = new("ButtonControl"):ButtonControl(nil, { 58, 105, 100, 20 }, "Cancel", function()
 		main:ClosePopup()
 	end)
-	main:OpenPopup(570, 140, "Convert all to Version "..treeVersions[version].display, controls, "convert", "edit")
+	main:OpenPopup(570, 140, Tf("Convert all to Version {0}", treeVersions[version].display), controls, "convert", "edit")
 end
 
 function TreeTabClass:OpenImportPopup()
@@ -941,10 +942,11 @@ function TreeTabClass:ModifyAttributePopup(hoverNode, allocMode)
 		main:ClosePopup()
 	end)
 	controls.hotkeyTooltip = new("LabelControl"):LabelControl(nil, { 0, 100, 0, 16 },
-		"^8You can switch attributes quicker by holding hotkeys while allocating:\n"..colorCodes.INTELLIGENCE.."\"1\" or \"I\" for Intelligence, "
-		..colorCodes.STRENGTH.."\"2\" or \"S\" for Strength, "..colorCodes.DEXTERITY.."\"3\" or \"D\" for Dexterity\n\n"
-		..colorCodes.RARE.."Right-click ^8an allocated node to toggle attribute types or to set an\n" .. 
-		"unallocated node to your last used attribute\n\n"
+		-- Russian text from parts (the label is looked up as a whole only)
+		"^8"..T("You can switch attributes quicker by holding hotkeys while allocating:").."\n"..colorCodes.INTELLIGENCE..T("\"1\" or \"I\" for Intelligence")..", "
+		..colorCodes.STRENGTH..T("\"2\" or \"S\" for Strength")..", "..colorCodes.DEXTERITY..T("\"3\" or \"D\" for Dexterity").."\n\n"
+		..colorCodes.RARE..T("Right-click").." ^8"..T("an allocated node to toggle attribute types or to set an").."\n" ..
+		T("unallocated node to your last used attribute").."\n\n"
 	)
 	main:OpenPopup(550, 185, "Choose Attribute", controls, "save")
 end

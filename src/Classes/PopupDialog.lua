@@ -49,7 +49,11 @@ function PopupDialogClass:Draw(viewPort)
 	SetDrawColor(0.1, 0.1, 0.1)
 	DrawImage(nil, x + 2, y + 2, width - 4, height - 4)
 	-- Draw dialog title box
+	-- Russian title (Modules/Lang.lua)
 	local title = self:GetProperty("title")
+	if L then
+		title = L.uiLine(title)
+	end
 	local titleWidth = DrawStringWidth(16, "VAR", title)
 	local titleX = x + m_floor((width - titleWidth - 8) / 2)
 	SetDrawColor(1, 1, 1)
