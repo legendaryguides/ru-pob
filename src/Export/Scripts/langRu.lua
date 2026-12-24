@@ -23,8 +23,9 @@ local fullNameGems = {
 local weaponClassMap = {
 	["Claw"] = true, ["Dagger"] = true, ["One Hand Sword"] = true, ["Thrusting One Hand Sword"] = true,
 	["One Hand Axe"] = true, ["One Hand Mace"] = true, ["Bow"] = true, ["Crossbow"] = true,
-	["Fishing Rod"] = true, ["Warstaff"] = true, ["Two Hand Sword"] = true, ["Two Hand Axe"] = true,
+	["Fishing Rod"] = true, ["Warstaff"] = true, ["Staff"] = true, ["Two Hand Sword"] = true, ["Two Hand Axe"] = true,
 	["Two Hand Mace"] = true, ["Unarmed"] = true, ["Flail"] = true, ["Spear"] = true, ["Talisman"] = true,
+	["Targe"] = true, ["Tower Shield"] = true, ["Crest Shield"] = true, ["Buckler"] = true,
 }
 local templateFiles = { "act_str", "act_dex", "act_int", "other", "minion", "spectre", "sup_str", "sup_dex", "sup_int" }
 
@@ -395,7 +396,7 @@ for row in dat("Words"):Rows() do
 end
 local uniqueCount, uniqueFound = 0, 0
 for _, name in ipairs({ "amulet", "axe", "belt", "body", "boots", "bow", "claw", "crossbow", "dagger", "fishing", "flail", "flask", "focus", "gloves",
-		"helmet", "incursionlimb", "jewel", "mace", "quiver", "ring", "sceptre", "shield", "soulcore", "spear", "staff", "sword", "talisman", "tincture", "traptool", "wand" }) do
+		"helmet", "incursionlimb", "jewel", "mace", "quiver", "ring", "sceptre", "buckler", "targe", "crestshield", "towershield", "soulcore", "spear", "staff", "quarterstaff", "sword", "talisman", "tincture", "traptool", "wand", "coin" }) do
 	local ok, uniques = pcall(LoadModule, "../Data/Uniques/" .. name)
 	for _, text in ipairs(ok and uniques or { }) do
 		local title = text:match("^%s*([^\r\n]+)")

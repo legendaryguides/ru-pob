@@ -113,13 +113,15 @@ describe("TestItemsTab", function()
 		local function search(itemType, query)
 			local base = controls.base
 			base:ResetSearch()
-			controls.type:SetSel(isValueInArray(controls.type.list, itemType))
+			controls.type:SetSel(isValueInArray(build.data.itemBaseTypeList, itemType))
 			for char in query:gmatch(".") do
 				base:OnSearchChar(char)
 			end
 			local labels = { }
 			for index = 1, base:GetDropCount() do
-				labels[index] = base.list[base:DropIndexToListIndex(index)].label
+				-- English name and level distinction (the shown label is Russian)
+				local entry = base.list[base:DropIndexToListIndex(index)]
+				labels[index] = entry.label:match("%(") and entry.name .. " (Level " .. entry.base.req.level .. ")" or entry.name
 			end
 			return labels
 		end
@@ -385,7 +387,7 @@ Implicits: 0
 		suffix.tooltipFunc(tooltip, "HOVER", 2, suffix.list[2])
 		main.popups[1] = popup
 		local lifeLine = isValueInArrayPred(tooltip.lines, function(line)
-			return line.text and line.text:match("%+%d+ Total Life")
+			return line.text and line.text:match("%+%d+ " .. L.ui("Total Life"))
 		end)
 		assert.is_not_nil(lifeLine)
 

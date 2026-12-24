@@ -644,7 +644,7 @@ Fireball 20/0  1
 		build.importTab:ImportItemsAndSkills(buildImportPayload({}, {
 			makeGemEntry(false, "Blazing Glare", 19),
 		}))
-		assert.is_truthy(build.importTab.charImportStatus:find("unrecognised", 1, true))
+		assert.is_truthy(build.importTab.charImportStatus:find("пропущено нераспознанных камней", 1, true))
 		main:ClosePopup()
 	end)
 

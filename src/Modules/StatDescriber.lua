@@ -85,7 +85,7 @@ local function matchLimit(lang, val, quality)
 	end
 end
 
-local function applySpecial(val, spec)
+local function applySpecial(val, spec, russian)
 	if spec.k == "negate" then
 		val[spec.v].max, val[spec.v].min = -val[spec.v].min, -val[spec.v].max
 	elseif spec.k == "invert_chance" then
@@ -262,7 +262,8 @@ local function applySpecial(val, spec)
 		if spec.k == "passive_hash" then
 			-- Hashes are stored as signed 16-bit values
 			local node = main.tree[latestTreeVersion].nodes[val[spec.v].min % 65536]
-			name = node and node.dn
+			-- Russian variants get the Russian node name
+			name = node and (russian and L and L.nodeName(node) or node.dn)
 		else
 			name = data.statLookups[spec.k][val[spec.v].min]
 		end
@@ -294,7 +295,7 @@ end
 
 local describeDescriptor
 
-local function describeAll(stats, scopeName, quality)
+local function describeAll(stats, scopeName, quality, englishOnly)
 	local rootScope = getScope(scopeName)
 
 	-- Figure out which descriptions we need, and identify them by the first stat that they describe
@@ -324,7 +325,7 @@ local function describeAll(stats, scopeName, quality)
 	local out = { }
 	local lineMap = { }
 	for _, descriptor in ipairs(descOrdered) do
-		describeDescriptor(descriptor, stats, quality, out, lineMap)
+		describeDescriptor(descriptor, stats, quality, out, lineMap, englishOnly)
 	end
 	return out, lineMap
 end
@@ -350,7 +351,7 @@ function describeDescriptor(descriptor, stats, quality, out, lineMap, englishOnl
 		local desc = matchLimit(russian or descriptor.description[1], val, quality)
 		if desc then
 			for _, spec in ipairs(desc) do
-				applySpecial(val, spec)
+				applySpecial(val, spec, russian ~= nil)
 			end
 			local statDesc = desc.text:gsub("{(%d)}", function(n) 
 				local v = val[tonumber(n)+1]
@@ -401,6 +402,11 @@ local describer = setmetatable({ }, { __call = function(_, stats, scopeName, qua
 end })
 
 describer.getScope = getScope
+
+-- English lines only: for text that PoB parses or saves (item import), never shown translated
+function describer.english(stats, scopeName, quality)
+	return describeAll(stats, scopeName, quality, true)
+end
 
 -- Lines of the description at index in a scope for the given stat values, and whether they are Russian
 function describer.describeDescriptor(scopeName, index, stats, quality, englishOnly)

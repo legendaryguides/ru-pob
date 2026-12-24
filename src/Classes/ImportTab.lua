@@ -1544,7 +1544,7 @@ local function canBuildModLinesFromIds(itemData)
 	for group, itemModList in pairs(itemData.mods or {}) do
 		local key = lineCounts[group] and group or "explicit"
 		for _, itemMod in ipairs(itemModList) do
-			local lines = data.describeStats(itemMod.stats, "stat_descriptions")
+			local lines = data.describeStats.english(itemMod.stats, "stat_descriptions")
 			-- Lines of unknown mods have no tags, so they can only be kept if they have no values to scale,
 			-- such as granted passives. Stats that can't be described have no lines, which the line count catches
 			if not findItemMod(itemMod.id) and table.concat(lines):match("%d") then
@@ -1574,7 +1574,7 @@ function ImportTabClass:BuildModLinesFromIds(itemData, affixes)
 		for _, itemMod in ipairs(itemModList) do
 			local mod = findItemMod(itemMod.id)
 			-- Describe the stats as non-advanced lines
-			local lines = data.describeStats(itemMod.stats, "stat_descriptions")
+			local lines = data.describeStats.english(itemMod.stats, "stat_descriptions")
 			local radiusPrefix = mod and data.jewelRadiusNodeTypePrefixes[mod.nodeType]
 			if radiusPrefix then
 				for i, line in ipairs(lines) do
