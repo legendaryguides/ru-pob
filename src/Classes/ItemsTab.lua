@@ -4480,11 +4480,11 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 							end
 						end
 						table.sort(charmNames)
-						tooltip:AddLine(fontSizeSmall, "^x7F7F7F" .. (charmNames[1] and "From your Charms:" or "No equipped Charms grant Empowerment"), "FONTIN SC")
+						tooltip:AddLine(fontSizeSmall, "^x7F7F7F" .. (charmNames[1] and T("From your Charms:") or T("No equipped Charms grant Empowerment")), "FONTIN SC")
 						for _, name in ipairs(charmNames) do
 							for _, line in ipairs(data.charmEmpowerments[name:lower()]) do
 								local _, extra = modLib.parseMod(line)
-								tooltip:AddLine(fontSizeSmall, (extra and colorCodes.UNSUPPORTED or colorCodes.MAGIC) .. name .. ": " .. line, "FONTIN SC")
+								tooltip:AddLine(fontSizeSmall, (extra and colorCodes.UNSUPPORTED or colorCodes.MAGIC) .. L.translateName(name) .. ": " .. L.modLine(line), "FONTIN SC")
 							end
 						end
 					end
@@ -4493,12 +4493,16 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 					if affinity then
 						local mainEnv = self.build.calcsTab and self.build.calcsTab.mainEnv
 						local itemCount = mainEnv and mainEnv.modDB:GetMultiplier("AffinityItem"..affinity.tag) or 0
-						tooltip:AddLine(fontSizeSmall, s_format("^x7F7F7FPer Equipped Item with a %s modifier (%d):", affinity.tag:gsub("_", " "):gsub("^%l", string.upper), itemCount), "FONTIN SC")
+						local tagLabel = affinity.tag:gsub("_", " "):gsub("^%l", string.upper)
+						-- Tag name: "modtag:<Tag>" in UI.lua (own texts)
+						local tagKey = "modtag:" .. tagLabel
+						local tagRu = L.ui(tagKey) ~= tagKey and L.ui(tagKey) or tagLabel
+						tooltip:AddLine(fontSizeSmall, "^x7F7F7F" .. Tf("Per Equipped Item with a {0} modifier ({1}):", tagRu, itemCount), "FONTIN SC")
 						for i, affinityLine in ipairs(affinity) do
 							if affinityLine ~= "" then
 								local _, extra = modLib.parseMod(affinityLine)
 								local color = (extra and colorCodes.UNSUPPORTED) or (i <= itemCount and colorCodes.MAGIC) or "^x7F7F7F"
-								tooltip:AddLine(fontSizeSmall, color..i..": "..affinityLine, "FONTIN SC")
+								tooltip:AddLine(fontSizeSmall, color..i..": "..L.modLine(affinityLine), "FONTIN SC")
 							end
 						end
 					end

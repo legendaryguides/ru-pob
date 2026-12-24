@@ -462,6 +462,51 @@ local function translatePassiveHash(line)
 	end
 end
 
+-- Descriptions whose value is shown as a name from data.statLookups ("Grants {0}" with an
+-- affinity, "Legacy of {0}"): the English line names it, so the value is found by the name
+local lookupTemplates
+local function getLookupTemplates()
+	if lookupTemplates then
+		return lookupTemplates
+	end
+	lookupTemplates = { }
+	for _, template in ipairs(getFileTemplates(ITEM_SCOPE).list) do
+		for _, entry in ipairs(template.variant) do
+			if type(entry) == "table" and data.statLookups[entry.k] and #template.description.stats == 1 then
+				local english = template.variant.text:gsub("\\n", "\n")
+				local before, after = english:match("^(.-){0?}(.*)$")
+				if before then
+					t_insert(lookupTemplates, {
+						pattern = "^" .. escapePattern(before) .. "(.+)" .. escapePattern(after) .. "$",
+						func = entry.k,
+						template = template,
+					})
+				end
+			end
+		end
+	end
+	return lookupTemplates
+end
+
+-- Russian lines of a line with a looked-up name, or nil
+local function translateStatLookup(line)
+	for _, lookup in ipairs(getLookupTemplates()) do
+		local name = line:match(lookup.pattern)
+		if name then
+			for index, english in pairs(data.statLookups[lookup.func]) do
+				if english == name then
+					local template = lookup.template
+					local russian, isRussian = data.describeStats.describeDescriptor(template.scopeName, template.index,
+						{ [template.description.stats[1]] = index }, template.quality)
+					if russian and isRussian and L.statLookup(lookup.func, index) then
+						return russian
+					end
+				end
+			end
+		end
+	end
+end
+
 -- "Grants 4 Passive Skill Point(s)", "100 Passive Skill Points become Weapon Set Skill Points":
 -- written by the PoB tree export; the game's texts are in ClientStrings (UI.lua)
 local function translatePassivePoints(line)
@@ -563,6 +608,10 @@ local function newTranslator(scopeName, reverse)
 			local points = translatePassivePoints(first)
 			if points then
 				return { points }, 1
+			end
+			local lookup = translateStatLookup(first)
+			if lookup then
+				return lookup, 1
 			end
 		end
 		-- Longest match first: a modifier spanning lines is more specific than its first line alone

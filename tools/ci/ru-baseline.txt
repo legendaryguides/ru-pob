@@ -13,18 +13,12 @@ Caged Mammoth
 Bolts fired by Crossbow Attacks have 100% chance to not\nexpend Ammunition if you've Reloaded Recently
 Curses you inflict have infinite Duration\nCurses you inflict can affect Hexproof Enemies
 Enemies take (15-20)% increased Damage for each Elemental Ailment type among\nyour Ailments on them
-Grants Lesser Agility Affinity
-Grants Moderate Marksman Affinity
 Grants Skill: Level (1-20) Untether
 Has 4 Augment Sockets
 Ignites you inflict deal Damage 10% faster per Ignite you\nhave inflicted Recently, up to a maximum of 200%
 Increases and Reductions to Light Radius also\napply to Ignite Magnitude
 Increases and Reductions to Mana Regeneration Rate also\napply to Energy Shield Recharge Rate
 Incubating a new Modifier on drop
-Legacy of Amethyst
-Legacy of Basalt
-Legacy of Bismuth
-Legacy of Diamond
 
 == Affix names (prefixes and suffixes)
 

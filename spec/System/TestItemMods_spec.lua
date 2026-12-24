@@ -92,7 +92,7 @@ Has +1 to maximum Runic Ward per 2 player levels
 
 		local legacyLines = 0
 		for _, line in ipairs(tooltip.lines) do
-			if line.text and line.text:find("Legacy of Amethyst", 1, true) then
+			if line.text and line.text:find("Наследие - Аметист", 1, true) then
 				legacyLines = legacyLines + 1
 			end
 		end

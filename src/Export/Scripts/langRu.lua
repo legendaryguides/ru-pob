@@ -510,6 +510,39 @@ for row in dat("WorldAreas"):Rows() do
 	end
 end
 writeFile("../Lang/ru/WorldAreas.lua", areasRu, "World area data")
+
+-- Names that stat description functions look up by the stat's value (same keys and indices as
+-- Data/StatLookups.lua from Scripts/statLookups.lua): "Legacy of {0}", "Grants {0}" (affinities)
+local lookupsRu = {
+	mages_legacy_index = { },
+	passive_keystone_index = { },
+	specific_skill = { },
+}
+for row in dat("UniqueMagesLegacy"):Rows() do
+	-- Name is an id in both languages; the shown name is DisplayText ("[LegacyOfAmethyst|Аметист]")
+	table.insert(lookupsRu.mages_legacy_index, ru("UniqueMagesLegacy", row, "DisplayText") or false)
+end
+for row in dat("PassiveKeystoneList"):Rows() do
+	table.insert(lookupsRu.passive_keystone_index, ru("PassiveSkills", row.Id, "Name") or false)
+end
+for row in dat("SkillGemsForUniqueStat"):Rows() do
+	local gem = row.SkillGem[1]
+	local name = gem and ru("BaseItemTypes", gem.BaseItemType, "Name")
+	if name then
+		-- Some gems are named after the selected minion, e.g. "Компаньон: {0}"
+		lookupsRu.specific_skill[row.Id] = name:gsub(":? ?{0}", ""):gsub("%s+$", "")
+	end
+end
+for statRow in dat("AffinityStats"):Rows() do
+	local func = statRow.Stat.Id:match("_(%a+)_affinity_selection$") .. "_affinity"
+	lookupsRu[func] = { }
+	for row in dat("Affinities"):Rows() do
+		if row.Tier == statRow.Tier then
+			lookupsRu[func][row.Key] = ru("Affinities", row, "Name")
+		end
+	end
+end
+writeFile("../Lang/ru/StatLookups.lua", lookupsRu, "Stat description lookups")
 print(string.format("Passive tree: %d of %d node names.", nodeFound, nodeCount))
 
 for what, count in pairs(missing) do

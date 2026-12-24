@@ -211,6 +211,7 @@ end
 function GGPKClass:GetRuDatFiles()
 	return {
 		"ActiveSkills",
+		"Affinities",
 		"Ascendancy",
 		"BaseItemTypes",
 		"Characters",
@@ -227,6 +228,7 @@ function GGPKClass:GetRuDatFiles()
 		"MonsterVarieties",
 		"PassiveSkills",
 		"SupportGemFamily",
+		"UniqueMagesLegacy",
 		"Words",
 		"WorldAreas",
 	}

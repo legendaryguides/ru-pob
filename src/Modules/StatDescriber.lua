@@ -265,7 +265,8 @@ local function applySpecial(val, spec, russian)
 			-- Russian variants get the Russian node name
 			name = node and (russian and L and L.nodeName(node) or node.dn)
 		else
-			name = data.statLookups[spec.k][val[spec.v].min]
+			-- Russian variants get the name from the Russian tables (Lang/ru/StatLookups.lua)
+			name = russian and L and L.statLookup(spec.k, val[spec.v].min) or data.statLookups[spec.k][val[spec.v].min]
 		end
 		if name then
 			val[spec.v].min = name
