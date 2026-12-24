@@ -81,5 +81,30 @@ return {
 		stats={
 			[1]="skill_effect_duration"
 		}
+	},
+	[5]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Распространяет яд на {0} врага"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Распространяет яд на {0} врагов"
+			}
+		},
+		stats={
+			[1]="skill_spreads_each_poison_X_times_across_available_targets_when_spreading_poisons"
+		}
 	}
 }

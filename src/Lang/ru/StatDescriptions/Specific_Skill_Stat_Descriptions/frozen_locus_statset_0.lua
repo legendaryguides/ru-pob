@@ -2,6 +2,23 @@
 -- Item data (c) Grinding Gear Games
 
 return {
+	[1]={
+		[1]={
+			[1]={
+				["gem_quality"]=true,
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="На {0}% больше урона от холода"
+			}
+		},
+		stats={
+			[1]="active_skill_cold_damage_+%_final"
+		}
+	},
 	[2]={
 		[1]={
 			[1]={

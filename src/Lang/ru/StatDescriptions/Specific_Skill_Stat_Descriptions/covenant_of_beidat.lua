@@ -2,6 +2,26 @@
 -- Item data (c) Grinding Gear Games
 
 return {
+	[1]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Жертвует вашими приспешниками-нежитью при сотворении и дарует Подношение Бейдату на {0} секунд(-ы)"
+			}
+		},
+		stats={
+			[1]="base_secondary_skill_effect_duration"
+		}
+	},
 	[2]={
 		[1]={
 			[1]={

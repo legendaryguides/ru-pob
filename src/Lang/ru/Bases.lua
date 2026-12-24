@@ -235,8 +235,8 @@ return {
 		name="Артиллерийский лук"
 	},
 	["Ascetic Garb"]={
-		inflection="MS",
-		name="Наряд аскета"
+		inflection="NS",
+		name="Одеяние аскета"
 	},
 	["Ashbark Talisman"]={
 		inflection="MS",
@@ -1293,6 +1293,14 @@ return {
 		inflection="MS",
 		name="Наряд просвещённого"
 	},
+	["Enriched Bloodstone Amulet"]={
+		inflection="MS",
+		name="Обогащённый амулет с кровавым камнем"
+	},
+	["Enriched Crimson Amulet"]={
+		inflection="MS",
+		name="Обогащённый алый амулет"
+	},
 	["Esoteric Crossbow"]={
 		inflection="MS",
 		name="Тайный самострел"
@@ -1676,10 +1684,6 @@ return {
 	["Golden Charm"]={
 		inflection="MS",
 		name="Золотой оберег"
-	},
-	["Golden Flame"]={
-		inflection="NS",
-		name="Золотое пламя"
 	},
 	["Golden Greaves"]={
 		inflection="MP",
@@ -3345,6 +3349,10 @@ return {
 		inflection="MS",
 		name="Руннокованый гербовый щит"
 	},
+	["Runeforged Bloodletting Dagger"]={
+		inflection="MS",
+		name="Руннокованый кинжал кровопускателя"
+	},
 	["Runeforged Bold Sabatons"]={
 		inflection="MP",
 		name="Руннокованые тяжёлые сабатоны"
@@ -3540,6 +3548,10 @@ return {
 	["Runeforged Crescent Targe"]={
 		inflection="MS",
 		name="Руннокованый тарджет с полумесяцем"
+	},
+	["Runeforged Crone Knife"]={
+		inflection="MS",
+		name="Руннокованый старый нож"
 	},
 	["Runeforged Crucible Tower Shield"]={
 		inflection="MS",
@@ -3908,6 +3920,10 @@ return {
 	["Runeforged Gladiatorial Helm"]={
 		inflection="MS",
 		name="Руннокованый шлем гладиатора"
+	},
+	["Runeforged Glass Shank"]={
+		inflection="MS",
+		name="Руннокованый осколок стекла"
 	},
 	["Runeforged Gleaming Cuffs"]={
 		inflection="FP",
@@ -4445,6 +4461,10 @@ return {
 		inflection="MS",
 		name="Руннокованый ростовой щит фаланги"
 	},
+	["Runeforged Piercing Crossbow"]={
+		inflection="MS",
+		name="Руннокованый пронзающий самострел"
+	},
 	["Runeforged Pilgrim Vestments"]={
 		inflection="NS",
 		name="Руннокованое облачение пилигрима"
@@ -4519,7 +4539,7 @@ return {
 	},
 	["Runeforged Reckoner Jacket"]={
 		inflection="MS",
-		name="Руннокованый плащ мучителя"
+		name="Руннокованый плащ сводящего счёты"
 	},
 	["Runeforged Recurve Bow"]={
 		inflection="MS",
@@ -4617,6 +4637,10 @@ return {
 		inflection="FS",
 		name="Руннокованая корона святого"
 	},
+	["Runeforged Sanctuary Sword"]={
+		inflection="MS",
+		name="Руннокованый алтарный меч"
+	},
 	["Runeforged Sandsworn Sandals"]={
 		inflection="FP",
 		name="Руннокованые сандалии хранителя песков"
@@ -4712,6 +4736,10 @@ return {
 	["Runeforged Shortbow"]={
 		inflection="MS",
 		name="Руннокованый короткий лук"
+	},
+	["Runeforged Shortsword"]={
+		inflection="MS",
+		name="Руннокованый короткий меч"
 	},
 	["Runeforged Shrouded Mail"]={
 		inflection="MS",
@@ -5019,7 +5047,7 @@ return {
 	},
 	["Runeforged Umbral Garb"]={
 		inflection="NS",
-		name="Руннокованое одеяние праведника"
+		name="Руннокованое облачение теней"
 	},
 	["Runeforged Utility Wraps"]={
 		inflection="FP",
@@ -5277,6 +5305,10 @@ return {
 		inflection="MS",
 		name="Рунномастерский колющий баклер"
 	},
+	["Runemastered Ascetic Garb"]={
+		inflection="NS",
+		name="Рунномастерское одеяние аскета"
+	},
 	["Runemastered Assassin Garb"]={
 		inflection="NS",
 		name="Рунномастерское облачение убийцы"
@@ -5296,6 +5328,10 @@ return {
 	["Runemastered Blazon Crest Shield"]={
 		inflection="MS",
 		name="Рунномастерский гербовый щит"
+	},
+	["Runemastered Bold Sabatons"]={
+		inflection="MP",
+		name="Рунномастерские тяжёлые сабатоны"
 	},
 	["Runemastered Bolstered Mitts"]={
 		inflection="FP",
@@ -5337,6 +5373,10 @@ return {
 		inflection="FS",
 		name="Рунномастерская цепная тиара"
 	},
+	["Runemastered Chieftain Cuirass"]={
+		inflection="MS",
+		name="Рунномастерский доспех вождя"
+	},
 	["Runemastered Cinched Boots"]={
 		inflection="MP",
 		name="Рунномастерские сапоги со шнуровкой"
@@ -5348,6 +5388,10 @@ return {
 	["Runemastered Cloaked Mail"]={
 		inflection="MS",
 		name="Рунномастерский доспех с кольцами"
+	},
+	["Runemastered Closed Helm"]={
+		inflection="MS",
+		name="Рунномастерский закрытый шлем"
 	},
 	["Runemastered Corsair Cap"]={
 		inflection="FS",
@@ -5392,6 +5436,14 @@ return {
 	["Runemastered Decorated Helm"]={
 		inflection="MS",
 		name="Рунномастерский украшенный шлем"
+	},
+	["Runemastered Deified Crest Shield"]={
+		inflection="MS",
+		name="Рунномастерский гербовый щит божества"
+	},
+	["Runemastered Destroyer Mitts"]={
+		inflection="FP",
+		name="Рунномастерские рукавицы разрушителя"
 	},
 	["Runemastered Doubled Gauntlets"]={
 		inflection="FP",
@@ -5457,6 +5509,10 @@ return {
 		inflection="FS",
 		name="Рунномастерская тиара с перьями"
 	},
+	["Runemastered Featherweight Boots"]={
+		inflection="MP",
+		name="Рунномастерские окрылённые сапоги"
+	},
 	["Runemastered Felled Greatclub"]={
 		inflection="FS",
 		name="Рунномастерская дубина из пня"
@@ -5476,6 +5532,10 @@ return {
 	["Runemastered Firm Bracers"]={
 		inflection="MP",
 		name="Рунномастерские плотные наручи"
+	},
+	["Runemastered Frayed Shoes"]={
+		inflection="MP",
+		name="Рунномастерские потёртые ботинки"
 	},
 	["Runemastered Full Plate"]={
 		inflection="FP",
@@ -5501,6 +5561,10 @@ return {
 		inflection="FS",
 		name="Рунномастерская ледяная крепость"
 	},
+	["Runemastered Gladiator Armour"]={
+		inflection="FS",
+		name="Рунномастерская броня гладиатора"
+	},
 	["Runemastered Gold Circlet"]={
 		inflection="MS",
 		name="Рунномастерский венец из золота"
@@ -5508,6 +5572,10 @@ return {
 	["Runemastered Goldcast Cuffs"]={
 		inflection="FP",
 		name="Рунномастерские золотые манжеты"
+	},
+	["Runemastered Goliath Greathelm"]={
+		inflection="MS",
+		name="Рунномастерский большой шлем голиафа"
 	},
 	["Runemastered Gothic Quarterstaff"]={
 		inflection="MS",
@@ -5649,9 +5717,21 @@ return {
 		inflection="MP",
 		name="Рунномастерские сапоги с тесьмой"
 	},
+	["Runemastered Lamellar Mail"]={
+		inflection="MS",
+		name="Рунномастерский ламеллярный доспех"
+	},
+	["Runemastered Laminate Buckler"]={
+		inflection="MS",
+		name="Рунномастерский витой баклер"
+	},
 	["Runemastered Lattice Sandals"]={
 		inflection="FP",
 		name="Рунномастерские сетчатые сандалии"
+	},
+	["Runemastered Lavish Crown"]={
+		inflection="FS",
+		name="Рунномастерская богатая корона"
 	},
 	["Runemastered Layered Gauntlets"]={
 		inflection="FP",
@@ -5704,6 +5784,10 @@ return {
 	["Runemastered Martyr Crown"]={
 		inflection="FS",
 		name="Рунномастерская корона мученика"
+	},
+	["Runemastered Monument Greaves"]={
+		inflection="MP",
+		name="Рунномастерские монументальные поножи"
 	},
 	["Runemastered Moulded Mitts"]={
 		inflection="FP",
@@ -5776,6 +5860,14 @@ return {
 	["Runemastered Rampart Tower Shield"]={
 		inflection="MS",
 		name="Рунномастерский бастионный ростовой щит"
+	},
+	["Runemastered Reckoner Jacket"]={
+		inflection="MS",
+		name="Рунномастерский плащ сводящего счёты"
+	},
+	["Runemastered Reefsteel Greaves"]={
+		inflection="MP",
+		name="Рунномастерские стальные рифлёные поножи"
 	},
 	["Runemastered Revered Vestments"]={
 		inflection="NS",
@@ -5860,6 +5952,10 @@ return {
 	["Runemastered Shabby Hood"]={
 		inflection="MS",
 		name="Рунномастерский потрёпанный капюшон"
+	},
+	["Runemastered Shaded Mask"]={
+		inflection="FS",
+		name="Рунномастерская маска тени"
 	},
 	["Runemastered Shaman Mantle"]={
 		inflection="MS",
@@ -6004,10 +6100,6 @@ return {
 	["Runemastered Torment Club"]={
 		inflection="FS",
 		name="Рунномастерская булава мучений"
-	},
-	["Runemastered Torment Jacket"]={
-		inflection="MS",
-		name="Рунномастерский плащ мучителя"
 	},
 	["Runemastered Torn Gloves"]={
 		inflection="FP",

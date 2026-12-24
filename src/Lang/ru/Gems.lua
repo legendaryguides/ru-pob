@@ -8,6 +8,11 @@ return {
 		name="Подчиняющая порча",
 		tagString="Проклятие"
 	},
+	["Metadata/Items/Gems/SkillGemAbyssalPact"]={
+		gemType="Чары",
+		name="Договор Бездны",
+		tagString="Приспешник, Область, Физический, Повторяемое"
+	},
 	["Metadata/Items/Gems/SkillGemAcrimonySupport"]={
 		gemFamily="Едкость",
 		gemType="Поддержка",
@@ -764,7 +769,7 @@ return {
 	},
 	["Metadata/Items/Gems/SkillGemBlazingGlare"]={
 		gemType="Чары",
-		name="Blazing Glare",
+		name="Слепящий свет",
 		tagString="Активатор, Область, Огонь, Кольцо"
 	},
 	["Metadata/Items/Gems/SkillGemBlazingVortex"]={
@@ -1521,7 +1526,7 @@ return {
 	["Metadata/Items/Gems/SkillGemConcussiveTrap"]={
 		gemType="Атака",
 		name="Сотрясающая ловушка",
-		tagString="Активатор, Ловушка, Область, Длится, Расплата, Помеха, Ветер"
+		tagString="Активатор, Ловушка, Снаряд, Область, Длится, Расплата, Помеха, Ветер"
 	},
 	["Metadata/Items/Gems/SkillGemConductiveRunes"]={
 		gemType="Атака",
@@ -1815,6 +1820,12 @@ return {
 		name="Оцепенение",
 		tagString="Атака, Физический"
 	},
+	["Metadata/Items/Gems/SkillGemDazedBreakSupport"]={
+		gemFamily="Вышибание",
+		gemType="Поддержка",
+		name="Вышибание",
+		tagString="Атака"
+	},
 	["Metadata/Items/Gems/SkillGemDeadRinger"]={
 		gemType="Приспешник",
 		name="Колокольчик мёртвых",
@@ -1960,9 +1971,9 @@ return {
 		tagString="Область, Хаос, Длится, Проклятие, Повторяемое"
 	},
 	["Metadata/Items/Gems/SkillGemDetonate"]={
-		gemType="Ловушка",
+		gemType="Чары",
 		name="Детонация",
-		tagString="Детонатор"
+		tagString="Ловушка, Детонатор"
 	},
 	["Metadata/Items/Gems/SkillGemDetonateDead"]={
 		gemType="Чары",
@@ -2372,7 +2383,7 @@ return {
 	},
 	["Metadata/Items/Gems/SkillGemEternalManaTempest"]={
 		gemType="Чары",
-		name="Вечная буря маны",
+		name="Накопитель маны",
 		tagString="Полож. эффект, Активатор, Молния, Буря"
 	},
 	["Metadata/Items/Gems/SkillGemEternalMarch"]={
@@ -3011,7 +3022,7 @@ return {
 	},
 	["Metadata/Items/Gems/SkillGemGravenStakes"]={
 		gemType="Атака",
-		name="Graven Stakes",
+		name="Пробивающие колья",
 		tagString="Боеприпас, Снаряд, Область, Физический",
 		weaponRequirements="Самострел"
 	},
@@ -3286,7 +3297,7 @@ return {
 	},
 	["Metadata/Items/Gems/SkillGemHonourboundBlade"]={
 		gemType="Атака",
-		name="Honourbound Blade",
+		name="Клинок чести",
 		tagString="Активатор, Ближний бой, Область"
 	},
 	["Metadata/Items/Gems/SkillGemHourglassSupport"]={
@@ -3634,9 +3645,9 @@ return {
 		weaponRequirements="Боевой посох"
 	},
 	["Metadata/Items/Gems/SkillGemKineticOverload"]={
-		gemType="Атака",
+		gemType="Блокирование",
 		name="Кинетическая перегрузка",
-		tagString="Ближний бой, Область, Физический, Поддерживаемое",
+		tagString="Атака, Ближний бой, Область, Физический, Поддерживаемое",
 		weaponRequirements="Самострел"
 	},
 	["Metadata/Items/Gems/SkillGemKnockbackSupport"]={
@@ -3731,7 +3742,7 @@ return {
 	},
 	["Metadata/Items/Gems/SkillGemLightlessStalker"]={
 		gemType="Чары",
-		name="Lightless Stalker",
+		name="Бессветный охотник",
 		tagString="Приспешник, Постоянное, Активатор, Длится"
 	},
 	["Metadata/Items/Gems/SkillGemLightningArrow"]={
@@ -4337,7 +4348,8 @@ return {
 	["Metadata/Items/Gems/SkillGemParry"]={
 		gemType="Блокирование",
 		name="Парирование",
-		tagString="Атака, Ближний бой, Область, Физический, Длится, Поддерживаемое"
+		tagString="Атака, Ближний бой, Область, Физический, Длится, Поддерживаемое",
+		weaponRequirements="Баклер, Тарджет"
 	},
 	["Metadata/Items/Gems/SkillGemParryArmourBreakSupport"]={
 		gemFamily="Разбивающее парирование",
@@ -4371,7 +4383,7 @@ return {
 	},
 	["Metadata/Items/Gems/SkillGemPerfectDraw"]={
 		gemType="Атака",
-		name="Идеальный натяг",
+		name="Идеальный взмах",
 		tagString="Меч, Ближний бой, Область, Хаос, Поддерживаемое, Смещение",
 		weaponRequirements="Одноручный меч, Двуручный меч"
 	},
@@ -5017,7 +5029,7 @@ return {
 	["Metadata/Items/Gems/SkillGemRedbladeForge"]={
 		gemType="Атака",
 		name="Кузня Расплавленного",
-		tagString="Активатор, Область, Огонь, Длится",
+		tagString="Активатор, Ближний бой, Область, Огонь, Длится",
 		weaponRequirements="Любое боевое оружие ближнего боя, кроме талисманов"
 	},
 	["Metadata/Items/Gems/SkillGemRedirection"]={
@@ -5253,9 +5265,9 @@ return {
 		name="Рунная закалка"
 	},
 	["Metadata/Items/Gems/SkillGemRuptureSupport"]={
-		gemFamily="Разрывание",
+		gemFamily="Сложный перелом",
 		gemType="Поддержка",
-		name="Разрывание",
+		name="Сложный перелом",
 		tagString="Физический"
 	},
 	["Metadata/Items/Gems/SkillGemRustedSpikesSupport"]={
@@ -5409,7 +5421,7 @@ return {
 	["Metadata/Items/Gems/SkillGemSevirasWrathSupport"]={
 		gemFamily="Лунная бомбардировка",
 		gemType="Поддержка",
-		name="Greatwolf's Bane",
+		name="Проклятие Великого волка",
 		tagString="Династический, Атака, Активатор, Область, Физический"
 	},
 	["Metadata/Items/Gems/SkillGemShadowAssault"]={
@@ -5479,7 +5491,8 @@ return {
 	["Metadata/Items/Gems/SkillGemShieldThrowParryDash"]={
 		gemType="Атака",
 		name="Бросок щита",
-		tagString="Снаряд"
+		tagString="Снаряд",
+		weaponRequirements="Баклер, Тарджет"
 	},
 	["Metadata/Items/Gems/SkillGemShieldWall"]={
 		gemType="Атака",
@@ -6323,28 +6336,28 @@ return {
 	},
 	["Metadata/Items/Gems/SkillGemTriggeredBloodNovaFromLifeFlask"]={
 		gemType="Атака",
-		name="Blood Nova",
+		name="Кровавое кольцо",
 		tagString="Активатор, Область, Физический, Длится"
 	},
 	["Metadata/Items/Gems/SkillGemTriggeredBuriedBladeFromFrenzyCharge"]={
 		gemType="Атака",
-		name="Buried Blade",
+		name="Вкопанный клинок",
 		tagString="Активатор, Ближний бой, Непрерывное, Длится",
 		weaponRequirements="Любое боевое оружие ближнего боя"
 	},
 	["Metadata/Items/Gems/SkillGemTriggeredFleshChunksOnKill"]={
 		gemType="Атака",
-		name="Flesh Chunks",
+		name="Куски плоти",
 		tagString="Активатор, Снаряд, Область, Физический, Фрагмент"
 	},
 	["Metadata/Items/Gems/SkillGemTriggeredImpalingBladeOnStun"]={
 		gemType="Атака",
-		name="Impaling Blade",
+		name="Прокалывающий клинок",
 		tagString="Активатор, Ближний бой, Область"
 	},
 	["Metadata/Items/Gems/SkillGemTriggeredMoonbeamFromPowerCharge"]={
 		gemType="Атака",
-		name="Moonbeams",
+		name="Лунные лучи",
 		tagString="Активатор, Область, Холод"
 	},
 	["Metadata/Items/Gems/SkillGemTriggeredSandDiskBloodGround"]={
@@ -6354,12 +6367,12 @@ return {
 	},
 	["Metadata/Items/Gems/SkillGemTriggeredSkitteringStoneOnSlam"]={
 		gemType="Приспешник",
-		name="Skittering Stone",
+		name="Ходячий камень",
 		tagString="Активатор, Длится"
 	},
 	["Metadata/Items/Gems/SkillGemTriggeredToxicPustuleOnPoison"]={
 		gemType="Атака",
-		name="Toxic Pustules",
+		name="Ядовитые пустулы",
 		tagString="Полож. эффект, Активатор, Область, Физический, Хаос, Длится, Растение"
 	},
 	["Metadata/Items/Gems/SkillGemTrinity"]={
@@ -6765,7 +6778,7 @@ return {
 	["Metadata/Items/Gems/SkillGemWeaponmasterTriggeredBladePillar"]={
 		gemType="Атака",
 		name="Клинки Чёрной стражи",
-		tagString="Активатор, Ближний бой, Непрерывное, Длится",
+		tagString="Активатор, Ближний бой, Область, Непрерывное, Длится",
 		weaponRequirements="Любое боевое оружие, без оружия"
 	},
 	["Metadata/Items/Gems/SkillGemWeaverTrap"]={

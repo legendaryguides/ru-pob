@@ -96,5 +96,12 @@ return {
 			[1]="base_skill_effect_duration",
 			[2]="skill_effect_duration"
 		}
+	},
+	[6]={
+		[1]={
+		},
+		stats={
+			[1]="virtual_blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage"
+		}
 	}
 }

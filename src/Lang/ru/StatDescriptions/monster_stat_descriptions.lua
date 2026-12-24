@@ -513,6 +513,22 @@ return {
 						[2]="#"
 					}
 				},
+				text="Волшебная кровь"
+			}
+		},
+		stats={
+			[1]="monster_bait_and_tackle_box"
+		}
+	},
+	[30]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
 				text="Неуязвим к расплавленному золоту"
 			}
 		},
@@ -520,7 +536,7 @@ return {
 			[1]="monster_immune_to_damage_in_lava_text"
 		}
 	},
-	[30]={
+	[31]={
 		[1]={
 			[1]={
 				limit={
@@ -549,7 +565,7 @@ return {
 			[1]="monster_slow_potency_+%_final"
 		}
 	},
-	[31]={
+	[32]={
 		[1]={
 			[1]={
 				limit={
@@ -578,7 +594,7 @@ return {
 			[1]="rare_monster_mod_area_of_effect_+%_final"
 		}
 	},
-	[32]={
+	[33]={
 		[1]={
 			[1]={
 				limit={

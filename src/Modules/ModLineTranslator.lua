@@ -76,8 +76,9 @@ local function getFileTemplates(scopeName, reverse)
 				variants = ruDescription and ruDescription[1] or { }
 			end
 			for _, variant in ipairs(variants) do
-				-- Lines of a multi-line description are separated by a line break (or a literal "\n")
-				local text = variant.text:gsub("\\n", "\n")
+				-- Lines of a multi-line description are separated by a line break (or a literal "\n");
+				-- spaces around it are dropped, as PoB data does ("a nearby \nMinion", "\n Hits do not")
+				local text = variant.text:gsub("\\n", "\n"):gsub(" *\n *", "\n")
 				local pattern = { "^" }
 				local slots = { }
 				local pos = 1
@@ -180,6 +181,10 @@ local function invertSpecial(val, spec)
 		f = function(x) return (x - 100) * 100 end
 	elseif spec.k == "plus_two_hundred" then
 		f = function(x) return x - 200 end
+	elseif spec.k == "add_one" then
+		f = function(x) return x - 1 end
+	elseif spec.k == "subtract_one" then
+		f = function(x) return x + 1 end
 	else
 		return false -- not invertible (e.g. mod_value_to_item_class)
 	end
@@ -214,6 +219,9 @@ end
 
 local function sameLines(a, b, caseless)
 	a, b = normaliseNumbers(t_concat(a, "\n")), normaliseNumbers(t_concat(b, "\n"))
+	-- Spaces at line ends are not compared (game texts have some around line breaks)
+	a = a:gsub(" *\n *", "\n"):gsub("^ +", ""):gsub(" +$", "")
+	b = b:gsub(" *\n *", "\n"):gsub("^ +", ""):gsub(" +$", "")
 	if caseless then
 		return a:lower() == b:lower()
 	end

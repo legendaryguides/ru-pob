@@ -85,7 +85,7 @@ local function matchLimit(lang, val, quality)
 	end
 end
 
-local function applySpecial(val, spec)
+local function applySpecial(val, spec, russian)
 	if spec.k == "negate" then
 		val[spec.v].max, val[spec.v].min = -val[spec.v].min, -val[spec.v].max
 	elseif spec.k == "invert_chance" then
@@ -250,6 +250,28 @@ local function applySpecial(val, spec)
 	elseif spec.k == "subtract_one" then
 		val[spec.v].min = val[spec.v].min - 1
 		val[spec.v].max = val[spec.v].max - 1
+	elseif spec.k == "add_one" then
+		val[spec.v].min = val[spec.v].min + 1
+		val[spec.v].max = val[spec.v].max + 1
+	elseif spec.k == "passive_hash" or data.statLookups[spec.k] then
+		-- The value is an index or hash that is shown as a name, which can't be done for a range
+		if val[spec.v].min ~= val[spec.v].max then
+			return
+		end
+		local name
+		if spec.k == "passive_hash" then
+			-- Hashes are stored as signed 16-bit values
+			local node = main.tree[latestTreeVersion].nodes[val[spec.v].min % 65536]
+			-- Russian variants get the Russian node name
+			name = node and (russian and L and L.nodeName(node) or node.dn)
+		else
+			name = data.statLookups[spec.k][val[spec.v].min]
+		end
+		if name then
+			val[spec.v].min = name
+			val[spec.v].max = name
+			val[spec.v].fmt = "s"
+		end
 	elseif spec.k == "reminderstring" or spec.k == "canonical_line" or spec.k == "canonical_stat" then
 	elseif spec.k then
 		ConPrintf("Unknown description function: %s", spec.k)
@@ -273,13 +295,13 @@ end
 
 local describeDescriptor
 
-local function describeAll(stats, scopeName, quality)
+local function describeAll(stats, scopeName, quality, englishOnly)
 	local rootScope = getScope(scopeName)
 
 	-- Figure out which descriptions we need, and identify them by the first stat that they describe
 	local describeStats = { }
 	for s, v in pairs(stats) do
-		if (type(v) == "number" and v ~= 0) or (type(v) == "table" and (v.min ~= 0 or v.max ~= 0)) then	
+		if (type(v) == "number" and v ~= 0) or (type(v) == "table" and (v.min ~= 0 or v.max ~= 0)) then
 			for depth, scope in ipairs(rootScope.scopeList) do
 				if scope[s] then
 					local descriptor = scope[scope[s]]
@@ -303,7 +325,7 @@ local function describeAll(stats, scopeName, quality)
 	local out = { }
 	local lineMap = { }
 	for _, descriptor in ipairs(descOrdered) do
-		describeDescriptor(descriptor, stats, quality, out, lineMap)
+		describeDescriptor(descriptor, stats, quality, out, lineMap, englishOnly)
 	end
 	return out, lineMap
 end
@@ -329,7 +351,7 @@ function describeDescriptor(descriptor, stats, quality, out, lineMap, englishOnl
 		local desc = matchLimit(russian or descriptor.description[1], val, quality)
 		if desc then
 			for _, spec in ipairs(desc) do
-				applySpecial(val, spec)
+				applySpecial(val, spec, russian ~= nil)
 			end
 			local statDesc = desc.text:gsub("{(%d)}", function(n) 
 				local v = val[tonumber(n)+1]
@@ -345,10 +367,17 @@ function describeDescriptor(descriptor, stats, quality, out, lineMap, englishOnl
 				else
 					return s_format("(%"..v.fmt.."-%"..v.fmt..")", v.min, v.max)
 				end
-			end):gsub("{:%+?d}", function() 
+			end):gsub("{:(%+?)d}", function(fmt)
+				-- "{:+d}" shows the sign, as "{0:+d}" does ("+20% to Maximum Quality")
 				local v = val[1]
 				if v.min == v.max then
-					return s_format("%"..v.fmt, v.min)
+					return s_format("%"..fmt..v.fmt, v.min)
+				elseif fmt == "+" then
+					if v.max < 0 then
+						return s_format("-(%"..v.fmt.."-%"..v.fmt..")", -v.min, -v.max)
+					else
+						return s_format("+(%"..v.fmt.."-%"..v.fmt..")", v.min, v.max)
+					end
 				else
 					return s_format("(%"..v.fmt.."-%"..v.fmt..")", v.min, v.max)
 				end
@@ -380,6 +409,11 @@ local describer = setmetatable({ }, { __call = function(_, stats, scopeName, qua
 end })
 
 describer.getScope = getScope
+
+-- English lines only: for text that PoB parses or saves (item import), never shown translated
+function describer.english(stats, scopeName, quality)
+	return describeAll(stats, scopeName, quality, true)
+end
 
 -- Lines of the description at index in a scope for the given stat values, and whether they are Russian
 function describer.describeDescriptor(scopeName, index, stats, quality, englishOnly)

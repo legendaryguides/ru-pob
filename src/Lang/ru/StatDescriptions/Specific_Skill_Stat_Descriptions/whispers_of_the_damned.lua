@@ -69,6 +69,51 @@ return {
 			[1]="base_skill_effect_duration"
 		}
 	},
+	[4]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Получаемый связанной целью урон хаосом заставляет доугие связанные цели терять здоровье в размере {0}% от полученного урона"
+			}
+		},
+		stats={
+			[1]="dark_whispers_cry_share_%_damage"
+		}
+	},
+	[5]={
+		[1]={
+			[1]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				[2]={
+					k="negate",
+					v=2
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					},
+					[2]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="На {0}% меньше потери здоровья за каждую связанную цель, вплоть до {1}%"
+			}
+		},
+		stats={
+			[1]="dark_whispers_cry_damage_shared_per_affected_target_+%_final",
+			[2]="dark_whispers_cry_damage_shared_per_affected_target_+%_final_min"
+		}
+	},
 	[6]={
 		[1]={
 			[1]={

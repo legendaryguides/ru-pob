@@ -303,6 +303,9 @@ return {
 		[1]="Полусгнившая взрывчатка с чёрного рынка.",
 		[2]="Промокшая, усеянная ракушками и готовая рвануть."
 	},
+	CastleNuked={
+		[1]="The once-mighty Castle now lies in ruins..."
+	},
 	CathasBrillianceSupport={
 		[1]="«Жёлтый нектар... буйное течение... это энергия гармонии",
 		[2]="между разнородными силами. Они называют её Катой,",
@@ -3156,7 +3159,7 @@ return {
 		[2]="ваша смелость износится гораздо раньше них."
 	},
 	FourUniqueGlovesStr9={
-		[1]="[DNT] The Cyclops of Trarthus became the star",
+		[1]="The Cyclops of Trarthus became the star",
 		[2]="of the Oriath Arena, but he was merely",
 		[3]="biding his time, waiting for his chance..."
 	},
@@ -4589,6 +4592,10 @@ return {
 	FourUniqueTablet11={
 		[1]="В недолгий период сияющего расцвета Предтечи",
 		[2]="могли перекроить мир так, как того хотели."
+	},
+	FourUniqueTablet12={
+		[1]="An offering of blood to whet their sanguine appetite.",
+		[2]="Invoke the pact, and slake their violent thirst."
 	},
 	FourUniqueTablet2={
 		[1]="Прежде чем ослаб барьер звёздного света, прежде чем настал конец,",

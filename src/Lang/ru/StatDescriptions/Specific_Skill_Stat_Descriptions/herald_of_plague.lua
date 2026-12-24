@@ -5,26 +5,6 @@ return {
 	[1]={
 		[1]={
 			[1]={
-				[1]={
-					k="divide_by_ten_1dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Каждый действующий на убитых вами врагов яд распространяется на врага в радиусе {0} м"
-			}
-		},
-		stats={
-			[1]="herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant"
-		}
-	},
-	[2]={
-		[1]={
-			[1]={
 				limit={
 					[1]={
 						[1]="#",

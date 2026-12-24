@@ -67,7 +67,8 @@ describe("TestItemCraftRu", function()
 		local slot = build.itemsTab.slots["Ring 1"]
 		slot:Populate()
 		local found = false
-		for _, label in ipairs(slot.list) do
+		for _, entry in ipairs(slot.list) do
+			local label = type(entry) == "table" and entry.label or entry
 			found = found or label:find("Андвариус, Золотое кольцо", 1, true) ~= nil
 		end
 		assert.is_true(found)

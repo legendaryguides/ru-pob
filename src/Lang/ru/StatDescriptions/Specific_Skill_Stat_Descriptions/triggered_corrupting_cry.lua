@@ -106,5 +106,34 @@ return {
 		stats={
 			[1]="support_corrupting_cry_apply_corrupted_blood_+%_final_permyriad_per_10_upfront_life_cost_of_triggering_skill"
 		}
+	},
+	[6]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Накладывает на {0}% больше оскверненной крови на уникальных врагов"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Накладывает на {0}% меньше оскверненной крови на уникальных врагов"
+			}
+		},
+		stats={
+			[1]="support_corrupting_cry_corrupted_blood_inflicted_on_uniques_+%_final"
+		}
 	}
 }

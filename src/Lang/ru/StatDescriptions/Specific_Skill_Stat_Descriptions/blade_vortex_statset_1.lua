@@ -197,5 +197,21 @@ return {
 		stats={
 			[1]="virtual_blade_vortex_maximum_number_of_hits_per_blade"
 		}
+	},
+	[10]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Клинки исчезают, если вы не создавали клинки за последние 30 секунд"
+			}
+		},
+		stats={
+			[1]="skill_specific_stat_description_mode"
+		}
 	}
 }

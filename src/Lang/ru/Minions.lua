@@ -635,6 +635,7 @@ return {
 	RaisedZombie="Восставший зомби",
 	RavenousSwarm="Прожорливый рой",
 	SandDjinn="Келари, Порочные пески",
+	SkitteringStone="Ходячий камень",
 	SummonedHellhound="Адская гончая",
 	SummonedRagingSpirit="Неистовый дух",
 	SummonedRhoa="Прирученный роа",
