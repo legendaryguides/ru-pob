@@ -485,7 +485,7 @@ function ImportTabClass:ImportTab(build)
 	self.controls.poe2ExportSaveAll:GrowForTranslation()
 
 	self.controls.poe2ImportLabel = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.poe2ExportSave, "BOTTOMLEFT" }, { 0, 12, 0, 16 }, "^7Import a passive tree or skills from a .build file in the save folder:")
-	self.controls.poe2ImportFile = new("DropDownControl"):DropDownControl({ "TOPLEFT", self.controls.poe2ImportLabel, "BOTTOMLEFT" }, { 0, 4, 360, 20 }, {}, nil, "^7.build files in the save folder")
+	self.controls.poe2ImportFile = new("DropDownControl"):DropDownControl({ "TOPLEFT", self.controls.poe2ImportLabel, "BOTTOMLEFT" }, { 0, 4, 300, 20 }, {}, nil, "^7.build files in the save folder")
 	self.controls.poe2ImportRefresh = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.poe2ImportFile, "RIGHT" }, { 8, 0, 70, 20 }, "Refresh", function()
 		self:RefreshBuildPlannerFiles()
 	end)
@@ -495,11 +495,13 @@ function ImportTabClass:ImportTab(build)
 	self.controls.poe2ImportGo.enabled = function()
 		return self.controls.poe2ImportFile:GetSelValue() ~= nil
 	end
+	self.controls.poe2ImportGo:GrowForTranslation()
 	self.controls.poe2ImportGo.tooltipText = "^7Adds the file's passive tree to this build as a new tree."
 	self.controls.poe2ImportSkills = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.poe2ImportGo, "RIGHT" }, { 8, 0, 90, 20 }, "Import Skills", function()
 		self:ImportBuildPlannerSkills(self.controls.poe2ImportFile:GetSelValue().path)
 	end)
 	self.controls.poe2ImportSkills.enabled = self.controls.poe2ImportGo.enabled
+	self.controls.poe2ImportSkills:GrowForTranslation()
 	self.controls.poe2ImportSkills.tooltipText = "^7Adds the file's skills to this build as a new skill set."
 	self:RefreshBuildPlannerFiles()
 

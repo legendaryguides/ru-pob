@@ -2,4 +2,53 @@
 -- Item data (c) Grinding Gear Games
 
 return {
+	[1]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Длительность положительного эффекта - {0} секунда"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Длительность положительного эффекта - {0} секунд(-ы)"
+			}
+		},
+		stats={
+			[1]="base_skill_effect_duration"
+		}
+	},
+	[2]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Эффект дарует {0}% увеличение бонусов, получаемых от надетого амулета, за стадию"
+			}
+		},
+		stats={
+			[1]="empowered_medallion_amulet_effect_of_bonuses_+%"
+		}
+	}
 }

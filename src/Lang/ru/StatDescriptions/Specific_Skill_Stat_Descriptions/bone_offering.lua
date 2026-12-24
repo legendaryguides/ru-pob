@@ -126,5 +126,52 @@ return {
 		stats={
 			[1]="minion_duration"
 		}
+	},
+	[8]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				["gem_quality"]=true,
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Уменьшение урона истекает через {0:+d} секунд(-ы) после потери щита"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Уменьшение урона истекает через {0} секунды после потери щита"
+			},
+			[3]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Уменьшение урона истекает через {0} секунд(-ы) после потери щита"
+			}
+		},
+		stats={
+			[1]="bone_offering_after_shield_loss_buff_duration_ms"
+		}
 	}
 }

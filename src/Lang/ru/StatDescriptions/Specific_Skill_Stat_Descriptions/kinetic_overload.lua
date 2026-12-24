@@ -6,7 +6,7 @@ return {
 		[1]={
 		},
 		stats={
-			[1]="active_skill_area_of_effect_radius"
+			[1]="active_skill_secondary_area_of_effect_radius"
 		}
 	},
 	[2]={
@@ -39,7 +39,7 @@ return {
 			}
 		},
 		stats={
-			[1]="active_skill_base_area_of_effect_radius"
+			[1]="active_skill_base_secondary_area_of_effect_radius"
 		}
 	},
 	[3]={
@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Кинетическая перегрузка всегда накладывает легкое оглушение"
+				text="Удары накладывают легкое оглушение"
 			}
 		},
 		stats={

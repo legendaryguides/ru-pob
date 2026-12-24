@@ -17,5 +17,38 @@ return {
 		stats={
 			[1]="parry_consumed_to_gain_guaranteed_bleed"
 		}
+	},
+	[3]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Поддержание заканчивается автоматически через {0} секунду"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Поддержание заканчивается автоматически через {0} секунд(-ы)"
+			}
+		},
+		stats={
+			[1]="blood_dash_maximum_channel_time_ms"
+		}
 	}
 }

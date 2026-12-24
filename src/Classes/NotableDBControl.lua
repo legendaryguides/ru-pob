@@ -20,13 +20,13 @@ local function IsAnointableNode(node)
 	return node.recipe and #node.recipe >= 1
 end
 
--- Lower-case Russian name of a notable by its English name, for sorting
+-- Lower-case Russian name of a notable, as the list shows it (L.nodeName), for sorting
 local sortNames = { }
-local function sortName(name)
-	local key = sortNames[name]
+local function sortName(node)
+	local key = sortNames[node]
 	if not key then
-		key = utf8.lower(L.nodeNameByEnglish(name) or name)
-		sortNames[name] = key
+		key = utf8.lower(L.nodeName(node) or node.dn or "")
+		sortNames[node] = key
 	end
 	return key
 end
@@ -46,7 +46,7 @@ function NotableDBClass:NotableDBControl(anchor, rect, itemsTab, db, dbType)
 	self.dragTargetList = { }
 	self.sortControl = {
 		-- By the Russian name (the list shows it)
-		NAME = { key = "dn", dir = "ASCEND", func = function(a,b) return sortName(a) < sortName(b) end },
+		NAME = { key = "id", dir = "ASCEND", func = function(a,b) return sortName(self.db[a]) < sortName(self.db[b]) end },
 		STAT = { key = "measuredPower", dir = "DESCEND" },
 	}
 	self.sortDropList = { }

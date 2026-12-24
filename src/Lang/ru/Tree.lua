@@ -196,6 +196,9 @@ return {
 		["Area with Totem"]="Область действия с тотемом",
 		["Arid Stability"]="Сухое постоянство",
 		["Armaments of Evil"]="Оружие зла",
+		["Armaments of Evil: Desecration"]="Armaments of Evil: Desecration",
+		["Armaments of Evil: Double Desecration"]="Armaments of Evil: Double Desecration",
+		["Armaments of Evil: Sockets"]="Armaments of Evil: Sockets",
 		["Armed Force"]="Вооружённая сила",
 		["Armed to the Teeth"]="Вооружён до зубов",
 		Armour="Броня",
@@ -623,7 +626,7 @@ return {
 		["Civil Contentment"]="Гражданская удовлетворённость",
 		["Civil Defence"]="Гражданская оборона",
 		["Civil Turmoil"]="Гражданские беспорядки",
-		["Clan Relics"]="Clan Relics",
+		["Clan Relics"]="Клановые реликвии",
 		["Claw Critical Chance"]="Когти: шанс критического удара",
 		["Claw Damage"]="Урон когтями",
 		["Claw Evasion with Claws"]="Когти: уклонение с когтями в руках",
@@ -651,6 +654,7 @@ return {
 		["Cold Mastery"]="Мастерство холода",
 		["Cold Nature"]="Холодная натура",
 		["Cold Penetration"]="Пробивание сопротивления холоду",
+		["Cold Penetration and Cold Damage"]="Пробивание сопротивления холоду и урон от холода",
 		["Cold Resistance"]="Сопротивление холоду",
 		["Cold Resistance Mastery"]="Мастерство сопротивления холоду",
 		["Cold Resistance Modifier Level"]="Уровень свойств сопротивления холоду",
@@ -771,8 +775,8 @@ return {
 		["Crossbow Reload Speed"]="Самострел: скорость перезарядки",
 		["Cruel Fate"]="Жестокая судьба",
 		["Cruel Methods"]="Жестокие методы",
-		["Crusade of Faith"]="Crusade of Faith",
-		["Crusade of Justice"]="Crusade of Justice",
+		["Crusade of Faith"]="Поход веры",
+		["Crusade of Justice"]="Поход правосудия",
 		["Crushing Fear"]="Сокрушающий страх",
 		["Crushing Impacts"]="Сокрушающие удары",
 		["Crushing Judgement"]="Сокрушающее правосудие",
@@ -854,7 +858,6 @@ return {
 		["DNT-UNUSED Boss Slaying Notable"]="DNT-UNUSED Boss Slaying Notable",
 		["DNT-UNUSED Breach Hub"]="DNT-UNUSED Breach Hub",
 		["DNT-UNUSED Buckler Notable"]="DNT-UNUSED Buckler Notable",
-		["DNT-UNUSED Cast Speed Notable"]="DNT-UNUSED Cast Speed Notable",
 		["DNT-UNUSED Caster Staff Spell Inherent Skills Notable"]="DNT-UNUSED Caster Staff Spell Inherent Skills Notable",
 		["DNT-UNUSED Charms Notable"]="DNT-UNUSED Charms Notable",
 		["DNT-UNUSED City - ???"]="DNT-UNUSED City - ???",
@@ -901,7 +904,6 @@ return {
 		["DNT-UNUSED Duelist3Notable7"]="DNT-UNUSED Duelist3Notable7",
 		["DNT-UNUSED Duelist3Notable8"]="DNT-UNUSED Duelist3Notable8",
 		["DNT-UNUSED Duration Spells Notable"]="DNT-UNUSED Duration Spells Notable",
-		["DNT-UNUSED Elemental Notable"]="DNT-UNUSED Elemental Notable",
 		["DNT-UNUSED Elemental Penetration Notable"]="Пробивание сопротивления стихиям",
 		["DNT-UNUSED Elemental Resistances and Something Else Notable"]="DNT-UNUSED Elemental Resistances and Something Else Notable",
 		["DNT-UNUSED Emotion Drop Chance"]="DNT-UNUSED Emotion Drop Chance",
@@ -909,7 +911,7 @@ return {
 		["DNT-UNUSED Energy Shield Notable"]="DNT-UNUSED Energy Shield Notable",
 		["DNT-UNUSED Energy Shield and Armour Notable"]="DNT-UNUSED Energy Shield and Armour Notable",
 		["DNT-UNUSED Essence Reduced Toughness"]="DNT-UNUSED Essence Reduced Toughness",
-		["DNT-UNUSED Essences ???"]="Кристаллические наросты",
+		["DNT-UNUSED Essences ???"]="DNT-UNUSED Essences ???",
 		["DNT-UNUSED Evasion Notable"]="DNT-UNUSED Evasion Notable",
 		["DNT-UNUSED Extra Freeze and Chill Threshold after being Chilled or Frozen Notable"]="DNT-UNUSED Extra Freeze and Chill Threshold after being Chilled or Frozen Notable",
 		["DNT-UNUSED Fire Penetration Notable"]="Пробивание сопротивления огню",
@@ -1027,7 +1029,7 @@ return {
 		["DNT-UNUSED Shrine Expiry Rate While No Enemies In Presence"]="DNT-UNUSED Shrine Expiry Rate While No Enemies In Presence",
 		["DNT-UNUSED Shrine Monster Effectiveness"]="DNT-UNUSED Shrine Monster Effectiveness",
 		["DNT-UNUSED Shrine Monster Tankiness"]="DNT-UNUSED Shrine Monster Tankiness",
-		["DNT-UNUSED Shrines ???"]="Места поклонений",
+		["DNT-UNUSED Shrines ???"]="DNT-UNUSED Shrines ???",
 		["DNT-UNUSED Simulacrum Annointed Amulets"]="DNT-UNUSED Simulacrum Annointed Amulets",
 		["DNT-UNUSED Skyhive"]="DNT-UNUSED Skyhive",
 		["DNT-UNUSED Slam Area Notable"]="DNT-UNUSED Slam Area Notable",
@@ -1040,7 +1042,7 @@ return {
 		["DNT-UNUSED Stone Circle Azmeri Spirit Chance - Split so you only get the extra spirit in grass biomes"]="DNT-UNUSED Stone Circle Azmeri Spirit Chance - Split so you only get the extra spirit in grass biomes",
 		["DNT-UNUSED Strength Notable"]="DNT-UNUSED Strength Notable",
 		["DNT-UNUSED Strikes Notable"]="DNT-UNUSED Strikes Notable",
-		["DNT-UNUSED Stun Buildup and do something on stun Notable"]="Placeholder",
+		["DNT-UNUSED Stun Buildup and do something on stun Notable"]="DNT-UNUSED Stun Buildup and do something on stun Notable",
 		["DNT-UNUSED Templar1Notable1"]="DNT-UNUSED Templar1Notable1",
 		["DNT-UNUSED Templar1Notable2"]="DNT-UNUSED Templar1Notable2",
 		["DNT-UNUSED Templar1Notable3"]="DNT-UNUSED Templar1Notable3",
@@ -1071,7 +1073,6 @@ return {
 		["DNT-UNUSED Toughness from Possess Str"]="DNT-UNUSED Toughness from Possess Str",
 		["DNT-UNUSED Toughness if Possessed"]="DNT-UNUSED Toughness if Possessed",
 		["DNT-UNUSED Trap"]="DNT-UNUSED Trap",
-		["DNT-UNUSED Trap Notable"]="DNT-UNUSED Trap Notable",
 		["DNT-UNUSED Trap Throw Speed Notable"]="DNT-UNUSED Trap Throw Speed Notable",
 		["DNT-UNUSED Unclaimed Castle"]="DNT-UNUSED Unclaimed Castle",
 		["DNT-UNUSED Undead Damage Notable"]="DNT-UNUSED Undead Damage Notable",
@@ -1260,6 +1261,7 @@ return {
 		Earthbreaker="Землелом",
 		["Easy Going"]="Общительность",
 		["Easy Target"]="Лёгкая цель",
+		["Echoed Spell Area of Effect"]="Область действия эхо-чар",
 		["Echoes of Ferocity"]="Отголоски дикости",
 		["Echoing Flames"]="Ревущее пламя",
 		["Echoing Frost"]="Звенящий мороз",
@@ -1473,6 +1475,7 @@ return {
 		["Explosive Concoction"]="Взрывная смесь",
 		["Explosive Empowerment"]="Взрывное улучшение",
 		["Explosive Impact"]="Взрывной удар",
+		["Explosives Expert"]="Эксперт по взрывчатке",
 		["Exposed Wounds"]="Открытые раны",
 		["Exposed to the Cosmos"]="Космическое воздействие",
 		["Exposed to the Inferno"]="Адское воздействие",
@@ -1502,7 +1505,7 @@ return {
 		["Faster Ailments"]="Ускорение состояний",
 		["Faster Ignites"]="Ускоренные поджоги",
 		["Faster Ignites and Flammability Magnitude"]="Ускоренные поджоги и сила горючести",
-		["Faster Poison"]="Длительность яда",
+		["Faster Poison"]="Ускоренный яд",
 		["Fate Finding"]="Поиск судьбы",
 		["Fated End"]="Неизбежный конец",
 		["Fateful Vision"]="Судьбоносное видение",
@@ -1532,6 +1535,7 @@ return {
 		["Fire Damage if Consumed Endurance Charge"]="Урон от огня при поглощении заряда выносливости",
 		["Fire Mastery"]="Мастерство огня",
 		["Fire Penetration"]="Пробивание сопротивления огню",
+		["Fire Penetration and Fire Damage"]="Пробивание сопротивления огню и урон от огня",
 		["Fire Penetration and Stun Buildup"]="Пробивание сопротивления огню и накопление оглушения",
 		["Fire Resistance"]="Сопротивление огню",
 		["Fire Resistance Mastery"]="Мастерство сопротивления огню",
@@ -1540,7 +1544,7 @@ return {
 		["Fire and Cold Damage"]="Урон от огня и холода",
 		Firestarter="Несущий огонь",
 		["First Approach"]="Первый подход",
-		["First Blood"]="DNT-UNUSED Shadow1Notable6",
+		["First Blood"]="First Blood",
 		["First Principle of the Hollow"]="Первый Полый Принцип",
 		["First Sting"]="Первое жжение",
 		["First Strike"]="Первый удар",
@@ -1557,6 +1561,7 @@ return {
 		Flamewalker="Огнеход",
 		["Flammability Magnitude"]="Сила горючести",
 		["Flammability Magnitude and Fire Damage"]="Сила горючести и урон от огня",
+		["Flammability Magnitude and Ignite Magnitude"]="Сила горючести и поджога",
 		["Flammability and Ignite Magnitude"]="Сила горючести и поджога",
 		Flare="Вспышка",
 		["Flash Storm"]="Быстрая буря",
@@ -1702,7 +1707,7 @@ return {
 		["Glorious Entrance"]="Блистательное появление",
 		["Glory Generation"]="Накопление славы",
 		["Glory Generation and Attack Damage"]="Накопление славы и урон от атак",
-		["Goddess of Justice"]="Goddess of Justice",
+		["Goddess of Justice"]="Богиня правосудия",
 		Golems="Големы",
 		Goring="Фонтан крови",
 		["Grace of the Ancestors"]="Милость предков",
@@ -1766,6 +1771,7 @@ return {
 		["Harmonic Corruption"]="Гармоническая порча",
 		["Harmonic Generator"]="Генератор гармоник",
 		["Harmony Within"]="Внутренняя гармония",
+		["Harmony of Elements"]="Гармония стихий",
 		["Harness the Elements"]="Подчинение стихий",
 		["Harsh Adaptations"]="Суровое приспособление",
 		["Harsh Winter"]="Суровая зима",
@@ -1954,6 +1960,7 @@ return {
 		["Infernal Limit"]="Предел жара",
 		Infernalist="Инферналист",
 		Infiltrator="Лазутчик",
+		["Infinite Incantation"]="Бесконечное заклинание",
 		["Infused Edge"]="Вымоченная кромка",
 		["Infused Flesh"]="Насыщенная плоть",
 		["Infused Limits"]="Пределы насыщения",
@@ -2044,7 +2051,7 @@ return {
 		["Kaom's Lesson"]="Урок Каома",
 		["Kaom's Roar"]="Рёв Каома",
 		["Karui Artefacts"]="Артефакты каруи",
-		["Karui Lesson"]="Karui Lesson",
+		["Karui Lesson"]="Урок каруи",
 		["Keen Crafters"]="Усердные умельцы",
 		["Keep them Off-Balance"]="Keep them Off-Balance",
 		["Kelari's Deception"]="Обман Келари",
@@ -2084,7 +2091,7 @@ return {
 		["Lazarin Castle"]="Замок Лазарин",
 		["Lead by Example"]="Подающий пример",
 		["Lead me through Grace..."]="Веди меня через Благодать...",
-		["Lead the Crusade"]="Lead the Crusade",
+		["Lead the Crusade"]="Во главе похода",
 		["Leather Bindings"]="Кожаная перевязь",
 		["Leather Bound Gauntlets"]="Плетёные перчатки",
 		["Leave No Trace"]="Не оставлять следов",
@@ -2101,7 +2108,7 @@ return {
 		["Lessons in War"]="Уроки войны",
 		["Lessons of Sand and Grit"]="Lessons of Sand and Grit",
 		["Lethal Variants"]="Убийственные разновидности",
-		["Lethal Venom"]="DNT-UNUSED Shadow1Notable3",
+		["Lethal Venom"]="Lethal Venom",
 		["Licking Wounds"]="Зализывание ран",
 		Life="Здоровье",
 		["Life Cost"]="Расход здоровья",
@@ -2146,6 +2153,7 @@ return {
 		["Lightning Damage and Resistance"]="Урон от молнии и сопротивление",
 		["Lightning Mastery"]="Мастерство молнии",
 		["Lightning Penetration"]="Пробивание сопротивления молнии",
+		["Lightning Penetration and Lightning Damage"]="Пробивание сопротивления молнии и урон от молнии",
 		["Lightning Quick"]="Молниеносный",
 		["Lightning Resistance"]="Сопротивление молнии",
 		["Lightning Resistance Mastery"]="Мастерство сопротивления молнии",
@@ -2248,7 +2256,7 @@ return {
 		["Mark Mastery"]="Мастерство меток",
 		["Mark Use Speed"]="Скорость применения меток",
 		["Marked Agility"]="Заметная ловкость",
-		["Marked for Death"]="DNT-UNUSED Shadow1Notable4",
+		["Marked for Death"]="Marked for Death",
 		["Marked for Sickness"]="Обречённый на страдания",
 		["Martial Adept"]="Адепт боевых искусств",
 		["Martial Artist"]="Мастер единоборств",
@@ -2467,6 +2475,7 @@ return {
 		["On the Wind"]="На ветру",
 		["On the Wind: Speed"]="На ветру: скорость",
 		["On the Wind: Stability"]="На ветру: устойчивость",
+		["On the Wind: Trapped"]="On the Wind: Trapped",
 		["One For All"]="Один за всех",
 		["One Handed Accuracy"]="Одноручное оружие: меткость",
 		["One Handed Ailment Chance"]="Шанс наложения состояний одноручным оружием",
@@ -2826,7 +2835,7 @@ return {
 		Ricochet="Рикошет",
 		["Right Hand of Darkness"]="Правая рука тьмы",
 		["Right Where We Want Them"]="Там, где нам нужно",
-		["Righteous Bastion"]="Righteous Bastion",
+		["Righteous Bastion"]="Благочестивый бастион",
 		["Ring Womb"]="Утроба для колец",
 		["Ripping Blade"]="Разрывающий клинок",
 		["Rising Danger"]="Растущая угроза",
@@ -2991,6 +3000,7 @@ return {
 		["Shock Effect and Mana Regeneration"]="Эффект шока и регенерация маны",
 		["Shock Effect on You"]="Эффект шока на вас",
 		["Shock Magnitude on You while Shapeshifted"]="Сила шока на вас при превращении",
+		["Shock and Chill Magnitude"]="Shock and Chill Magnitude",
 		["Shocking Limit"]="Предел шока",
 		Shockproof="Шокоустойчивость",
 		Shockwaves="Сотрясения",
@@ -3282,9 +3292,9 @@ return {
 		["Target: The Lord's Labyrinth"]="Цель: Лабиринт правителя",
 		["Tasalio's Torrent"]="Поток Тасалио",
 		["Taste for Blood"]="Вкус крови",
-		["Tattoo of Ngamahu"]="Tattoo of Ngamahu",
-		["Tattoo of Tasalio"]="Tattoo of Tasalio",
-		["Tattoo of Tawhoa"]="Tattoo of Tawhoa",
+		["Tattoo of Ngamahu"]="Татуировка Нгамаху",
+		["Tattoo of Tasalio"]="Татуировка Тасалио",
+		["Tattoo of Tawhoa"]="Татуировка Тахоа",
 		["Taut Flesh"]="Подтянутая плоть",
 		["Tawhoa's Cultivation"]="Возделывание Тахоа",
 		["Tawhoa's Overgrowth"]="Заросли Тахоа",
@@ -3417,6 +3427,7 @@ return {
 		["Trap Arming Speed"]="Скорость взведения ловушек",
 		["Trap Cooldown Recovery Rate"]="Скорость перезарядки ловушек",
 		["Trap Damage"]="Урон ловушками",
+		["Trap Detonation Time"]="Время подрыва ловушек",
 		["Trap Mastery"]="Мастерство ловушек",
 		["Trap and Spell Damage"]="Урон от ловушек и чар",
 		["Trapped Subordinate"]="Пойманные подчинённые",
@@ -3547,7 +3558,7 @@ return {
 		["Veil of Night"]="Завеса ночи",
 		Vengeance="Расплата",
 		["Vengeful Fury"]="Мстительная ярость",
-		["Venom Draught"]="Venom Draught",
+		["Venom Draught"]="Вытяжка из яда",
 		["Venom Draught of Clarity"]="Вытяжка из яда ясности",
 		["Venom Draught of Stone"]="Вытяжка из яда камня",
 		["Venom Draught of the Veil"]="Вытяжка из яда завесы",
@@ -4260,7 +4271,7 @@ return {
 			name="Восстановление здоровья от флаконов"
 		},
 		[996]={
-			name="Crusade of Faith"
+			name="Поход веры"
 		},
 		[997]={
 			name="Мастерство аур"
@@ -4999,7 +5010,7 @@ return {
 			name="DNT-UNUSED Red Node"
 		},
 		[2500]={
-			name="Длительность яда"
+			name="Ускоренный яд"
 		},
 		[2506]={
 			name="Исключительная обувь"
@@ -5919,6 +5930,9 @@ return {
 		[4442]={
 			name="Броня применяется к урону от молнии от ударов"
 		},
+		[4446]={
+			name="Armaments of Evil: Desecration"
+		},
 		[4447]={
 			name="Придавить их"
 		},
@@ -6086,7 +6100,7 @@ return {
 			name="DNT-UNUSED Yellow Node"
 		},
 		[4776]={
-			name="Пробивание сопротивления молнии"
+			name="Пробивание сопротивления молнии и урон от молнии"
 		},
 		[4779]={
 			name="Знание вод: валюта"
@@ -6242,7 +6256,7 @@ return {
 			name="Порог оглушения во время парирования"
 		},
 		[5084]={
-			name="Сила горючести"
+			name="Сила горючести и урон от огня"
 		},
 		[5085]={
 			name="История фаридунцев"
@@ -6516,7 +6530,7 @@ return {
 			name="Бессердечный"
 		},
 		[5715]={
-			name="Кристаллические наросты"
+			name="DNT-UNUSED Essences ???"
 		},
 		[5721]={
 			name="DNT-UNUSED Spirit Notable"
@@ -6660,7 +6674,7 @@ return {
 			name="Размер групп монстров"
 		},
 		[6030]={
-			name="Длительность яда"
+			name="Ускоренный яд"
 		},
 		[6041]={
 			name="Мастерство лука"
@@ -6675,7 +6689,7 @@ return {
 			name="Перезарядка умений приказов"
 		},
 		[6078]={
-			name="Длительность яда"
+			name="Ускоренный яд"
 		},
 		[6079]={
 			name="Восполнение здоровья"
@@ -7512,7 +7526,7 @@ return {
 			name="Мастерство проклятий"
 		},
 		[7855]={
-			name="Tattoo of Ngamahu"
+			name="Татуировка Нгамаху"
 		},
 		[7858]={
 			name="Биом леса: найденное золото"
@@ -7946,7 +7960,7 @@ return {
 			name="Характеристика"
 		},
 		[8618]={
-			name="Elemental"
+			name="Урон от стихий"
 		},
 		[8621]={
 			name="Урон нежити"
@@ -8401,6 +8415,9 @@ return {
 		[9472]={
 			name="Катапульта"
 		},
+		[9478]={
+			name="On the Wind: Trapped"
+		},
 		[9485]={
 			name="Характеристика"
 		},
@@ -8456,7 +8473,7 @@ return {
 			name="DNT-UNUSED Stealth Notable"
 		},
 		[9609]={
-			name="DNT-UNUSED Trap Notable"
+			name="Пакт Просперо"
 		},
 		[9620]={
 			name="Интеллект"
@@ -9312,7 +9329,7 @@ return {
 			name="Мастерство копья"
 		},
 		[11349]={
-			name="Места поклонений"
+			name="DNT-UNUSED Shrines ???"
 		},
 		[11366]={
 			name="Вулканическая кожа"
@@ -10775,7 +10792,7 @@ return {
 			name="Чары: урон по области"
 		},
 		[14363]={
-			name="Пробивание сопротивления молнии"
+			name="Пробивание сопротивления молнии и урон от молнии"
 		},
 		[14378]={
 			name="Эффект вздыбленной земли"
@@ -11744,7 +11761,7 @@ return {
 			name="Характеристика"
 		},
 		[16395]={
-			name="DNT-UNUSED Elemental Notable"
+			name="Гармония стихий"
 		},
 		[16401]={
 			name="Урон от молнии и накопление электризации"
@@ -12879,7 +12896,7 @@ return {
 		},
 		[18642]={
 			flavourText="Затупленный клинок",
-			name="Placeholder"
+			name="DNT-UNUSED Stun Buildup and do something on stun Notable"
 		},
 		[18645]={
 			name="DNT-UNUSED Inner Node"
@@ -13308,7 +13325,7 @@ return {
 		},
 		[19530]={
 			flavourText="Prospero makes his choice. Their blood must be spilled. Who am I to deny his wish?",
-			name="DNT-UNUSED Shadow1Notable6"
+			name="First Blood"
 		},
 		[19542]={
 			name="Мастерство компаньонов"
@@ -13575,7 +13592,7 @@ return {
 		},
 		[20159]={
 			flavourText="The mark is a brand upon your very soul. Once marked, there is no hope for escape.",
-			name="DNT-UNUSED Shadow1Notable4"
+			name="Marked for Death"
 		},
 		[20160]={
 			name="Патрулирующие легионы"
@@ -14277,7 +14294,7 @@ return {
 			name="Мастерство хаоса"
 		},
 		[21486]={
-			name="DNT-UNUSED Trap"
+			name="Trap Damage"
 		},
 		[21491]={
 			name="Непоколебимый"
@@ -14561,7 +14578,7 @@ return {
 			name="Кинжал: скорость"
 		},
 		[22031]={
-			name="DNT-UNUSED Trap"
+			name="Trap Cooldown Recovery Rate"
 		},
 		[22045]={
 			name="Регенерация здоровья"
@@ -14571,7 +14588,7 @@ return {
 		},
 		[22050]={
 			flavourText="The viper need only strike once.",
-			name="DNT-UNUSED Shadow1Notable3"
+			name="Lethal Venom"
 		},
 		[22053]={
 			name="Биом воды: редкость предметов"
@@ -14886,7 +14903,7 @@ return {
 			name="Шипастый наконечник"
 		},
 		[22820]={
-			name="Clan Relics"
+			name="Клановые реликвии"
 		},
 		[22821]={
 			name="Урон от стихий"
@@ -15166,7 +15183,7 @@ return {
 			name="Урон гранат"
 		},
 		[23374]={
-			name="Длительность яда"
+			name="Ускоренный яд"
 		},
 		[23382]={
 			name="Характеристика"
@@ -15644,7 +15661,7 @@ return {
 			name="Количество даров утробы"
 		},
 		[24401]={
-			name="Длительность яда"
+			name="Урон от яда"
 		},
 		[24412]={
 			name="Сила склепа"
@@ -17152,7 +17169,7 @@ return {
 			name="Ускорение перезарядки"
 		},
 		[27417]={
-			name="Пакт Просперо"
+			name="Эксперт по взрывчатке"
 		},
 		[27418]={
 			name="Сила"
@@ -18780,7 +18797,7 @@ return {
 			name="Расстояние кувырка"
 		},
 		[30762]={
-			name="Tattoo of Tawhoa"
+			name="Татуировка Тахоа"
 		},
 		[30771]={
 			name="DNT-UNUSED Red Node"
@@ -19467,6 +19484,9 @@ return {
 		[32135]={
 			name="Получение зарядов флакона"
 		},
+		[32147]={
+			name="Armaments of Evil: Double Desecration"
+		},
 		[32148]={
 			name="Грохочущий шар"
 		},
@@ -19601,7 +19621,7 @@ return {
 			name="Прочный металл"
 		},
 		[32427]={
-			name="Пробивание сопротивления холоду"
+			name="Пробивание сопротивления холоду и урон от холода"
 		},
 		[32436]={
 			name="Интеллект"
@@ -19862,7 +19882,7 @@ return {
 			name="Отклонение и уклонение"
 		},
 		[32896]={
-			name="Длительность яда"
+			name="Ускоренный яд"
 		},
 		[32903]={
 			name="Область атаки"
@@ -19980,6 +20000,9 @@ return {
 		},
 		[33131]={
 			name="DNT-UNUSED Atlas Yellow Path"
+		},
+		[33132]={
+			name="Shock and Chill Magnitude"
 		},
 		[33137]={
 			name="Длительность вздыбленной земли"
@@ -20400,7 +20423,7 @@ return {
 			name="Урон критического удара"
 		},
 		[33964]={
-			name="Скорость перезарядки ловушек"
+			name="Время подрыва ловушек"
 		},
 		[33974]={
 			name="Урон от атак и меткость"
@@ -21689,7 +21712,7 @@ return {
 			name="Мастерство гранат"
 		},
 		[36499]={
-			name="DNT-UNUSED Trap"
+			name="Trap Damage"
 		},
 		[36503]={
 			name="DNT-UNUSED Duelist3Notable8"
@@ -22616,7 +22639,7 @@ return {
 			name="Гнездо для самоцвета"
 		},
 		[38300]={
-			name="Сила горючести"
+			name="Сила горючести и поджога"
 		},
 		[38312]={
 			name="DNT-UNUSED Yellow Node"
@@ -23090,7 +23113,7 @@ return {
 			name="Урон в ближнем бою"
 		},
 		[39192]={
-			name="DNT-UNUSED Trap"
+			name="Trap Damage"
 		},
 		[39198]={
 			name="Эффект наземных эффектов"
@@ -23108,7 +23131,7 @@ return {
 			name="Характеристика"
 		},
 		[39228]={
-			name="Пробивание сопротивления огню"
+			name="Пробивание сопротивления огню и урон от огня"
 		},
 		[39237]={
 			name="Мастерство критических ударов"
@@ -23351,7 +23374,7 @@ return {
 			name="Урон от атак"
 		},
 		[39696]={
-			name="Elemental"
+			name="Урон от стихий"
 		},
 		[39702]={
 			name="DNT-UNUSED AtlasRedLock1"
@@ -23363,7 +23386,7 @@ return {
 			name="Характеристика"
 		},
 		[39716]={
-			name="Сила горючести"
+			name="Сила горючести и поджога"
 		},
 		[39723]={
 			name="Урон снарядами"
@@ -23706,7 +23729,7 @@ return {
 			name="Энергия"
 		},
 		[40462]={
-			name="Длительность яда"
+			name="Ускоренный яд"
 		},
 		[40463]={
 			name="Урон гранат"
@@ -24203,7 +24226,7 @@ return {
 			name="Шанс дополнительного предмета"
 		},
 		[41573]={
-			name="Пробивание сопротивления огню"
+			name="Пробивание сопротивления огню и урон от огня"
 		},
 		[41577]={
 			name="DNT-UNUSED Energy Shield Notable"
@@ -24487,7 +24510,7 @@ return {
 			name="Характеристика"
 		},
 		[42127]={
-			name="Пробивание сопротивления огню"
+			name="Пробивание сопротивления огню и урон от огня"
 		},
 		[42143]={
 			name="Биом пустыни: шанс появления Сущностей"
@@ -26040,7 +26063,7 @@ return {
 			name="Мастерство критических ударов"
 		},
 		[45193]={
-			name="Урон от яда"
+			name="Ускоренный яд"
 		},
 		[45196]={
 			name="Гнездо для самоцвета"
@@ -26622,7 +26645,7 @@ return {
 			name="Короткий выстрел"
 		},
 		[46300]={
-			name="Сила горючести"
+			name="Сила горючести и урон от огня"
 		},
 		[46318]={
 			name="Броня применяется к урону от стихий и задержка энергетического щита"
@@ -27822,7 +27845,7 @@ return {
 			name="Характеристика"
 		},
 		[48839]={
-			name="Crusade of Justice"
+			name="Поход правосудия"
 		},
 		[48844]={
 			name="Урон подпитанных умений"
@@ -28258,7 +28281,7 @@ return {
 			name="Шанс свойства редкого монстра"
 		},
 		[49751]={
-			name="Урон от стихий"
+			name="Эффект восприимчивости"
 		},
 		[49759]={
 			name="Шанс наложить шок"
@@ -29400,7 +29423,7 @@ return {
 			name="Забота о природе"
 		},
 		[52121]={
-			name="Lead the Crusade"
+			name="Во главе похода"
 		},
 		[52125]={
 			name="Характеристика"
@@ -29604,7 +29627,7 @@ return {
 			name="Пробивание сопротивления холоду"
 		},
 		[52548]={
-			name="Скорость сотворения чар"
+			name="Область действия эхо-чар"
 		},
 		[52556]={
 			name="Максимум свирепости"
@@ -29659,7 +29682,7 @@ return {
 			name="Регенерация здоровья"
 		},
 		[52660]={
-			name="Venom Draught"
+			name="Вытяжка из яда"
 		},
 		[52662]={
 			name="DNT-UNUSED Inner Node"
@@ -29719,7 +29742,7 @@ return {
 			name="Регенерация маны"
 		},
 		[52774]={
-			name="Сила горючести"
+			name="Сила горючести и урон от огня"
 		},
 		[52776]={
 			name="Шанс появления ларца и алтаря"
@@ -29870,7 +29893,7 @@ return {
 			name="Область атаки"
 		},
 		[53093]={
-			name="DNT-UNUSED Placeholder Notable"
+			name="DNT-UNUSED Placeholder"
 		},
 		[53094]={
 			name="Меткость"
@@ -31228,7 +31251,7 @@ return {
 			name="Уклонение и энергетический щит"
 		},
 		[55540]={
-			name="DNT-UNUSED Trap"
+			name="Trap Cooldown Recovery Rate"
 		},
 		[55544]={
 			name="Беспощадный"
@@ -32179,7 +32202,7 @@ return {
 			name="DNT-UNUSED Conquerer Recruit Node"
 		},
 		[57373]={
-			name="Сила горючести"
+			name="Сила горючести и поджога"
 		},
 		[57376]={
 			name="Лимит Вкопанных клинков"
@@ -32928,7 +32951,7 @@ return {
 			name="Скорость смены оружия"
 		},
 		[58915]={
-			name="Длительность яда"
+			name="Ускоренный яд"
 		},
 		[58920]={
 			name="За гранью смерти: бесконечность"
@@ -33027,7 +33050,7 @@ return {
 			name="Мощные смеси"
 		},
 		[59154]={
-			name="Elemental"
+			name="Урон от стихий"
 		},
 		[59172]={
 			name="DNT-UNUSED Mountain Biome"
@@ -33427,10 +33450,13 @@ return {
 			name="Броня и уклонение"
 		},
 		[59972]={
-			name="DNT-UNUSED Placeholder Notable"
+			name="DNT-UNUSED Placeholder"
 		},
 		[59974]={
 			name="Урон от атак"
+		},
+		[59975]={
+			name="Armaments of Evil: Sockets"
 		},
 		[59977]={
 			name="DNT-UNUSED White Node"
@@ -33502,7 +33528,7 @@ return {
 			name="Характеристика"
 		},
 		[60095]={
-			name="Righteous Bastion"
+			name="Благочестивый бастион"
 		},
 		[60102]={
 			name="Порог заморозки"
@@ -34167,7 +34193,7 @@ return {
 			name="Чародейский посох: собственные умения чар"
 		},
 		[61559]={
-			name="Tattoo of Tasalio"
+			name="Татуировка Тасалио"
 		},
 		[61578]={
 			name="Эффект оборонительных флаконов"
@@ -34369,7 +34395,7 @@ return {
 			name="Уклонение и энергетический щит"
 		},
 		[61963]={
-			name="Karui Lesson"
+			name="Урок каруи"
 		},
 		[61966]={
 			name="DNT-UNUSED Wall Tower"
@@ -34706,7 +34732,7 @@ return {
 			name="Мастерство здоровья"
 		},
 		[62603]={
-			name="Пробивание сопротивления огню"
+			name="Пробивание сопротивления огню и урон от огня"
 		},
 		[62606]={
 			name="Эффективные артерии"
@@ -34832,7 +34858,7 @@ return {
 			name="Напасти путника: Осушающие"
 		},
 		[62844]={
-			name="Пробивание сопротивления холоду"
+			name="Пробивание сопротивления холоду и урон от холода"
 		},
 		[62848]={
 			name="У них под кожей: загрязнение"
@@ -35397,7 +35423,7 @@ return {
 			name="...и я буду бушевать"
 		},
 		[64037]={
-			name="DNT-UNUSED Cast Speed Notable"
+			name="Бесконечное заклинание"
 		},
 		[64039]={
 			name="Уменьшенная дестабилизация"
@@ -35496,7 +35522,7 @@ return {
 			name="Урон в ближнем бою"
 		},
 		[64295]={
-			name="Скорость перезарядки ловушек"
+			name="Время подрыва ловушек"
 		},
 		[64299]={
 			name="Подкрепляющее присутствие"
@@ -35751,7 +35777,7 @@ return {
 			name="Восстановление здоровья от флаконов"
 		},
 		[64768]={
-			name="Goddess of Justice"
+			name="Богиня правосудия"
 		},
 		[64770]={
 			name="Моргана, провидица бури"

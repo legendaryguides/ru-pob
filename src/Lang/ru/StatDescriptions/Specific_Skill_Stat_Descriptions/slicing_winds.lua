@@ -34,5 +34,33 @@ return {
 		stats={
 			[1]="charged_sword_buff_duration_per_stack_ms"
 		}
+	},
+	[3]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Положительный эффект дарует от {0} до {1} добавленного физического урона атакам мечами за каждый поглощенный заряд ярости, вплоть до вашего максимума зарядов ярости"
+			}
+		},
+		stats={
+			[1]="skill_charged_sword_buff_minimum_physical_damage",
+			[2]="skill_charged_sword_buff_maximum_physical_damage"
+		}
+	},
+	[4]={
+		[1]={
+		},
+		stats={
+			[1]="virtual_charged_sword_buff_duration_per_stack_ms"
+		}
 	}
 }

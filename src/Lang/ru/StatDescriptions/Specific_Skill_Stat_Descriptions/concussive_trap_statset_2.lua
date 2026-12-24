@@ -2,46 +2,6 @@
 -- Item data (c) Grinding Gear Games
 
 return {
-	[3]={
-		[1]={
-		},
-		stats={
-			[1]="active_skill_area_of_effect_radius"
-		}
-	},
-	[4]={
-		[1]={
-			[1]={
-				[1]={
-					k="divide_by_ten_1dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]=10,
-						[2]=10
-					}
-				},
-				text="Радиус подожженной земли - {0} м"
-			},
-			[2]={
-				[1]={
-					k="divide_by_ten_1dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Радиус подожженной земли - {0} м"
-			}
-		},
-		stats={
-			[1]="active_skill_base_area_of_effect_radius"
-		}
-	},
 	[5]={
 		[1]={
 			[1]={

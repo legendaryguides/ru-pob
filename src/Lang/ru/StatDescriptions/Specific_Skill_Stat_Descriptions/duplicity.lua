@@ -2,4 +2,31 @@
 -- Item data (c) Grinding Gear Games
 
 return {
+	[2]={
+		[1]={
+		},
+		stats={
+			[1]="active_skill_area_of_effect_radius"
+		}
+	},
+	[3]={
+		[1]={
+			[1]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Вызывает срабатывание Объятий тьмы на врагах в радиусе {0} м"
+			}
+		},
+		stats={
+			[1]="active_skill_base_area_of_effect_radius"
+		}
+	}
 }

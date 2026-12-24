@@ -2,6 +2,27 @@
 -- Item data (c) Grinding Gear Games
 
 return {
+	[1]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Положительный эффект дарует от {0} до {1} дополнительного урона от молнии атакам"
+			}
+		},
+		stats={
+			[1]="skill_buff_minimum_added_attack_lightning_damage_to_grant",
+			[2]="skill_buff_maximum_added_attack_lightning_damage_to_grant"
+		}
+	},
 	[2]={
 		[1]={
 			[1]={
